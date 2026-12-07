@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0024",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0024",
+      "type": "application_form",
+      "timestamp": "2026-11-08",
+      "text": "APPLICANT DETAILS (2026-11-08)\nName            : Isha Reddy\nEmployer        : Pinecrest Schools\nTenure (months) : 27\nMonthly income  : 39000 (INR)\nLoan sought     : 5.9 lakh (INR)\nPast defaults   : None"
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0024",
+      "type": "credit_report",
+      "timestamp": "2026-11-10",
+      "text": "CREDIT BUREAU REPORT (simulated)\nReport date: 2026-11-10\nSubject: Isha Reddy\nCredit score: 723 (range 300-900)\nAccounts in default: 0\nTotal monthly EMI obligations: Rs 19,300\nEnquiries in last 6 months: 2"
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0024",
+      "type": "bank_statement",
+      "timestamp": "2026-11-02",
+      "text": "BANK STATEMENT SUMMARY\nAccount holder: Isha Reddy\nStatement period ending: 2026-11-02\nSalary credit (Pinecrest Schools): Rs 37,640\nTotal EMI debits: Rs 19,760\nClosing balance: Rs 54,170"
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0024",
+      "type": "employer_letter",
+      "timestamp": "2026-11-13",
+      "text": "Pinecrest Schools - Employment Verification (2026-11-13)\nWe confirm that Isha Reddy has been with us for 2 years and 3 months and currently draws a monthly salary of INR 38,200."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 38000.0,
+      "monthly_debt_payments": 19300.0,
+      "credit_score": 723.0,
+      "employment_months": 27.0,
+      "loan_amount": 590000.0,
+      "existing_defaults": 0.0
+    },
+    "p_default": 0.558,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": false,
+      "inflation_pct": 0.0,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 590000.0,
+        "monthly_income": 39000.0,
+        "employment_months": 27.0,
+        "existing_defaults": 0.0
+      },
+      "s2": {
+        "credit_score": 723.0,
+        "existing_defaults": 0.0,
+        "monthly_debt_payments": 19300.0
+      },
+      "s3": {
+        "monthly_income": 37640.0,
+        "monthly_debt_payments": 19760.0
+      },
+      "s4": {
+        "monthly_income": 38200.0,
+        "employment_months": 27.0
+      }
+    }
+  }
+}

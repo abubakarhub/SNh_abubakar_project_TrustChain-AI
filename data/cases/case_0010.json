@@ -1,0 +1,61 @@
+{
+  "case_id": "case_0010",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0010",
+      "type": "application_form",
+      "timestamp": "2026-09-30",
+      "text": "APPLICANT DETAILS (2026-09-30)\nName            : Rohan Nair\nEmployer        : Summit Retail\nTenure (months) : 85\nMonthly income  : 68000 (INR)\nLoan sought     : 4.6 lakh (INR)\nPast defaults   : None"
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0010",
+      "type": "credit_report",
+      "timestamp": "2026-10-02",
+      "text": "Bureau summary for Rohan Nair, generated 2026-10-02.\nThe applicant's bureau score stands at 793. Records show 0 defaulted account(s). Existing obligations amount to INR 10,800 per month across 2 active accounts."
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0010",
+      "type": "employer_letter",
+      "timestamp": "2026-10-01",
+      "text": "Summit Retail - Employment Verification (2026-10-01)\nWe confirm that Rohan Nair has been with us for 6 years and 11 months and currently draws a monthly salary of INR 88,400."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 67000.0,
+      "monthly_debt_payments": 11000.0,
+      "credit_score": 793.0,
+      "employment_months": 83.0,
+      "loan_amount": 460000.0,
+      "existing_defaults": 0.0
+    },
+    "p_default": 0.0121,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": true,
+      "inflation_pct": 33.1,
+      "missing_document": "bank_statement",
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 460000.0,
+        "monthly_income": 68000.0,
+        "employment_months": 85.0,
+        "existing_defaults": 0.0
+      },
+      "s2": {
+        "credit_score": 793.0,
+        "existing_defaults": 0.0,
+        "monthly_debt_payments": 10800.0
+      },
+      "s4": {
+        "monthly_income": 88400.0,
+        "employment_months": 83.0
+      }
+    }
+  }
+}

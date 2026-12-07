@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0038",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0038",
+      "type": "application_form",
+      "timestamp": "2026-10-26",
+      "text": "Personal Loan Request - 2026-10-26\nI, Tara Patel, am applying for a loan of INR 1,080,000 for a two-wheeler. My take-home income is INR 147,000 per month. I have been working at Lumen Textiles for 12 years and 11 months. Number of past defaults on any loan: 1."
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0038",
+      "type": "credit_report",
+      "timestamp": "2026-10-27",
+      "text": "CONSUMER CREDIT FILE | 2026-10-27\nSCORE ............ 686/900\nDEFAULTS ......... 1\nMONTHLY DEBT ..... Rs. 36,300/-\nACTIVE ACCOUNTS .. 5"
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0038",
+      "type": "bank_statement",
+      "timestamp": "2026-09-30",
+      "text": "Statement of account for Tara Patel - month ending 2026-09-30.\nAverage monthly salary credited: INR 142,190. Loan repayments debited this month: INR 34,610. Other debits: INR 28,680. Balance carried forward: INR 242,200."
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0038",
+      "type": "employer_letter",
+      "timestamp": "2026-10-27",
+      "text": "SALARY CERTIFICATE | 2026-10-27\nEmployee: Tara Patel\nDesignation: Lab Technician\nService period: 155 months\nMonthly take-home pay (Rs.): 142,000"
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 142000.0,
+      "monthly_debt_payments": 35400.0,
+      "credit_score": 686.0,
+      "employment_months": 155.0,
+      "loan_amount": 1080000.0,
+      "existing_defaults": 1.0
+    },
+    "p_default": 0.0644,
+    "outcome": "defaulted",
+    "planted": {
+      "employer_income_inflated": false,
+      "inflation_pct": 0.0,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 1080000.0,
+        "monthly_income": 147000.0,
+        "employment_months": 155.0,
+        "existing_defaults": 1.0
+      },
+      "s2": {
+        "credit_score": 686.0,
+        "existing_defaults": 1.0,
+        "monthly_debt_payments": 36300.0
+      },
+      "s3": {
+        "monthly_income": 142190.0,
+        "monthly_debt_payments": 34610.0
+      },
+      "s4": {
+        "monthly_income": 142000.0,
+        "employment_months": 155.0
+      }
+    }
+  }
+}

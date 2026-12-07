@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0011",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0011",
+      "type": "application_form",
+      "timestamp": "2026-10-11",
+      "text": "LOAN APPLICATION FORM\nApplication ref: case_0011 | Date: 2026-10-11\nApplicant: Vikram Mehta\nRequested loan amount: Rs 4,20,000\nPurpose: home renovation\nDeclared monthly income: Rs 57,000\nTime with current employer: 6 years 1 month\nPrevious loan defaults declared: 1\nDeclaration: I confirm the above is true to the best of my knowledge."
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0011",
+      "type": "credit_report",
+      "timestamp": "2026-10-13",
+      "text": "Bureau summary for Vikram Mehta, generated 2026-10-13.\nThe applicant's bureau score stands at 806. Records show 1 defaulted account(s). Existing obligations amount to INR 17,400 per month across 2 active accounts."
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0011",
+      "type": "bank_statement",
+      "timestamp": "2026-09-11",
+      "text": "Statement of account for Vikram Mehta - month ending 2026-09-11.\nAverage monthly salary credited: INR 56,770. Loan repayments debited this month: INR 17,880. Other debits: INR 14,890. Balance carried forward: INR 55,690."
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0011",
+      "type": "employer_letter",
+      "timestamp": "2026-10-18",
+      "text": "Brightleaf Foods - Employment Verification (2026-10-18)\nWe confirm that Vikram Mehta has been with us for 5 years and 11 months and currently draws a monthly salary of INR 83,900."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 57000.0,
+      "monthly_debt_payments": 17300.0,
+      "credit_score": 806.0,
+      "employment_months": 71.0,
+      "loan_amount": 420000.0,
+      "existing_defaults": 1.0
+    },
+    "p_default": 0.0353,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": true,
+      "inflation_pct": 48.3,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 420000.0,
+        "monthly_income": 57000.0,
+        "employment_months": 73.0,
+        "existing_defaults": 1.0
+      },
+      "s2": {
+        "credit_score": 806.0,
+        "existing_defaults": 1.0,
+        "monthly_debt_payments": 17400.0
+      },
+      "s3": {
+        "monthly_income": 56770.0,
+        "monthly_debt_payments": 17880.0
+      },
+      "s4": {
+        "monthly_income": 83900.0,
+        "employment_months": 71.0
+      }
+    }
+  }
+}

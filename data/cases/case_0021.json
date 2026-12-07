@@ -1,0 +1,60 @@
+{
+  "case_id": "case_0021",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0021",
+      "type": "application_form",
+      "timestamp": "2026-10-13",
+      "text": "Personal Loan Request - 2026-10-13\nI, Arjun Mehta, am applying for a loan of INR 470,000 for education fees. My take-home income is INR 35,000 per month. I have been working at Pinecrest Schools for 6 years and 11 months. Number of past defaults on any loan: 0."
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0021",
+      "type": "bank_statement",
+      "timestamp": "2026-10-07",
+      "text": "Statement of account for Arjun Mehta - month ending 2026-10-07.\nAverage monthly salary credited: INR 34,940. Loan repayments debited this month: INR 15,690. Other debits: INR 6,740. Balance carried forward: INR 56,440."
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0021",
+      "type": "employer_letter",
+      "timestamp": "2026-10-18",
+      "text": "TO WHOM IT MAY CONCERN\nDate: 2026-10-18\nThis is to certify that Arjun Mehta is employed with Pinecrest Schools as Store Supervisor.\nNet monthly salary: Rs 52,300\nLength of service: 7 years\nThis letter is issued at the employee's request."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 35000.0,
+      "monthly_debt_payments": 15800.0,
+      "credit_score": 770.0,
+      "employment_months": 84.0,
+      "loan_amount": 470000.0,
+      "existing_defaults": 0.0
+    },
+    "p_default": 0.1445,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": true,
+      "inflation_pct": 50.0,
+      "missing_document": "credit_report",
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 470000.0,
+        "monthly_income": 35000.0,
+        "employment_months": 83.0,
+        "existing_defaults": 0.0
+      },
+      "s3": {
+        "monthly_income": 34940.0,
+        "monthly_debt_payments": 15690.0
+      },
+      "s4": {
+        "monthly_income": 52300.0,
+        "employment_months": 84.0
+      }
+    }
+  }
+}

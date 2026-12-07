@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0002",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0002",
+      "type": "application_form",
+      "timestamp": "2026-10-11",
+      "text": "Personal Loan Request - 2026-10-11\nI, Pooja Singh, am applying for a loan of INR 1,510,000 for education fees. My take-home income is INR 105,000 per month. I have been working at Kestrel Software for 11 years and 2 months. Number of past defaults on any loan: 0."
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0002",
+      "type": "credit_report",
+      "timestamp": "2026-10-11",
+      "text": "Bureau summary for Pooja Singh, generated 2026-10-11.\nThe applicant's bureau score stands at 773. Records show 0 defaulted account(s). Existing obligations amount to INR 62,400 per month across 3 active accounts."
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0002",
+      "type": "bank_statement",
+      "timestamp": "2026-09-12",
+      "text": "BANK STATEMENT SUMMARY\nAccount holder: Pooja Singh\nStatement period ending: 2026-09-12\nSalary credit (Kestrel Software): Rs 1,04,190\nTotal EMI debits: Rs 60,850\nClosing balance: Rs 1,60,720"
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0002",
+      "type": "employer_letter",
+      "timestamp": "2026-10-15",
+      "text": "TO WHOM IT MAY CONCERN\nDate: 2026-10-15\nThis is to certify that Pooja Singh is employed with Kestrel Software as Site Engineer.\nNet monthly salary: Rs 1,02,300\nLength of service: 11 years 1 month\nThis letter is issued at the employee's request."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 103000.0,
+      "monthly_debt_payments": 64000.0,
+      "credit_score": 773.0,
+      "employment_months": 133.0,
+      "loan_amount": 1510000.0,
+      "existing_defaults": 0.0
+    },
+    "p_default": 0.2681,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": false,
+      "inflation_pct": 0.0,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 1510000.0,
+        "monthly_income": 105000.0,
+        "employment_months": 134.0,
+        "existing_defaults": 0.0
+      },
+      "s2": {
+        "credit_score": 773.0,
+        "existing_defaults": 0.0,
+        "monthly_debt_payments": 62400.0
+      },
+      "s3": {
+        "monthly_income": 104190.0,
+        "monthly_debt_payments": 60850.0
+      },
+      "s4": {
+        "monthly_income": 102300.0,
+        "employment_months": 133.0
+      }
+    }
+  }
+}

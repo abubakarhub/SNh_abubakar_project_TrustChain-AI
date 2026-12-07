@@ -1,0 +1,8 @@
+# What the app needs to run. Exact versions it was built and tested with (Python 3.11).
+pydantic==2.14.4
+python-dotenv==1.2.4
+openai==3.65.0
+networkx==3.6.1
+scikit-learn==1.9.1
+fastapi==0.165.2
+uvicorn==0.55.0

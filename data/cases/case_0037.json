@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0037",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0037",
+      "type": "application_form",
+      "timestamp": "2026-09-16",
+      "text": "LOAN APPLICATION FORM\nApplication ref: case_0037 | Date: 2026-09-16\nApplicant: Ananya Iyer\nRequested loan amount: Rs 6,50,000\nPurpose: a family wedding\nDeclared monthly income: Rs 50,000\nTime with current employer: 10 years 9 months\nPrevious loan defaults declared: 0\nDeclaration: I confirm the above is true to the best of my knowledge."
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0037",
+      "type": "credit_report",
+      "timestamp": "2026-09-16",
+      "text": "CONSUMER CREDIT FILE | 2026-09-16\nSCORE ............ 653/900\nDEFAULTS ......... 0\nMONTHLY DEBT ..... Rs. 29,600/-\nACTIVE ACCOUNTS .. 2"
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0037",
+      "type": "bank_statement",
+      "timestamp": "2026-09-11",
+      "text": "ACCOUNT SUMMARY as of 2026-09-11\nCREDITS  Salary        49900\nDEBITS   EMI / loans   28150\nDEBITS   Utilities     9380\nBALANCE                123660"
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0037",
+      "type": "employer_letter",
+      "timestamp": "2026-09-20",
+      "text": "TO WHOM IT MAY CONCERN\nDate: 2026-09-20\nThis is to certify that Ananya Iyer is employed with Brightleaf Foods as Operations Lead.\nNet monthly salary: Rs 66,200\nLength of service: 10 years 9 months\nThis letter is issued at the employee's request."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 50000.0,
+      "monthly_debt_payments": 29400.0,
+      "credit_score": 653.0,
+      "employment_months": 129.0,
+      "loan_amount": 650000.0,
+      "existing_defaults": 0.0
+    },
+    "p_default": 0.6292,
+    "outcome": "defaulted",
+    "planted": {
+      "employer_income_inflated": true,
+      "inflation_pct": 32.1,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 650000.0,
+        "monthly_income": 50000.0,
+        "employment_months": 129.0,
+        "existing_defaults": 0.0
+      },
+      "s2": {
+        "credit_score": 653.0,
+        "existing_defaults": 0.0,
+        "monthly_debt_payments": 29600.0
+      },
+      "s3": {
+        "monthly_income": 49900.0,
+        "monthly_debt_payments": 28150.0
+      },
+      "s4": {
+        "monthly_income": 66200.0,
+        "employment_months": 129.0
+      }
+    }
+  }
+}

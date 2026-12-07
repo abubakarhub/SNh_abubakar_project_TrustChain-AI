@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0020",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0020",
+      "type": "application_form",
+      "timestamp": "2026-11-15",
+      "text": "Personal Loan Request - 2026-11-15\nI, Dev Sharma, am applying for a loan of INR 1,740,000 for debt consolidation. My take-home income is INR 111,000 per month. I have been working at Pinecrest Schools for 10 years and 1 month. Number of past defaults on any loan: 0."
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0020",
+      "type": "credit_report",
+      "timestamp": "2026-11-17",
+      "text": "Bureau summary for Dev Sharma, generated 2026-11-17.\nThe applicant's bureau score stands at 768. Records show 0 defaulted account(s). Existing obligations amount to INR 51,800 per month across 3 active accounts."
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0020",
+      "type": "bank_statement",
+      "timestamp": "2026-10-20",
+      "text": "ACCOUNT SUMMARY as of 2026-10-20\nCREDITS  Salary        105590\nDEBITS   EMI / loans   53670\nDEBITS   Utilities     28950\nBALANCE                213670"
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0020",
+      "type": "employer_letter",
+      "timestamp": "2026-11-21",
+      "text": "TO WHOM IT MAY CONCERN\nDate: 2026-11-21\nThis is to certify that Dev Sharma is employed with Pinecrest Schools as Store Supervisor.\nNet monthly salary: Rs 1,50,500\nLength of service: 9 years 11 months\nThis letter is issued at the employee's request."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 106000.0,
+      "monthly_debt_payments": 53000.0,
+      "credit_score": 768.0,
+      "employment_months": 119.0,
+      "loan_amount": 1740000.0,
+      "existing_defaults": 0.0
+    },
+    "p_default": 0.1318,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": true,
+      "inflation_pct": 41.7,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 1740000.0,
+        "monthly_income": 111000.0,
+        "employment_months": 121.0,
+        "existing_defaults": 0.0
+      },
+      "s2": {
+        "credit_score": 768.0,
+        "existing_defaults": 0.0,
+        "monthly_debt_payments": 51800.0
+      },
+      "s3": {
+        "monthly_income": 105590.0,
+        "monthly_debt_payments": 53670.0
+      },
+      "s4": {
+        "monthly_income": 150500.0,
+        "employment_months": 119.0
+      }
+    }
+  }
+}

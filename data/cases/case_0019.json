@@ -1,0 +1,60 @@
+{
+  "case_id": "case_0019",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0019",
+      "type": "application_form",
+      "timestamp": "2026-09-07",
+      "text": "LOAN APPLICATION FORM\nApplication ref: case_0019 | Date: 2026-09-07\nApplicant: Pooja Kulkarni\nRequested loan amount: Rs 6,90,000\nPurpose: education fees\nDeclared monthly income: Rs 64,000\nTime with current employer: 2 years 4 months\nPrevious loan defaults declared: 1\nDeclaration: I confirm the above is true to the best of my knowledge."
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0019",
+      "type": "bank_statement",
+      "timestamp": "2026-08-30",
+      "text": "ACCOUNT SUMMARY as of 2026-08-30\nCREDITS  Salary        65540\nDEBITS   EMI / loans   24650\nDEBITS   Utilities     14080\nBALANCE                92120"
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0019",
+      "type": "employer_letter",
+      "timestamp": "2026-09-11",
+      "text": "TO WHOM IT MAY CONCERN\nDate: 2026-09-11\nThis is to certify that Pooja Kulkarni is employed with Pinecrest Schools as Accounts Executive.\nNet monthly salary: Rs 65,500\nLength of service: 2 years 5 months\nThis letter is issued at the employee's request."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 65000.0,
+      "monthly_debt_payments": 25600.0,
+      "credit_score": 793.0,
+      "employment_months": 29.0,
+      "loan_amount": 690000.0,
+      "existing_defaults": 1.0
+    },
+    "p_default": 0.1469,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": false,
+      "inflation_pct": 0.0,
+      "missing_document": "credit_report",
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 690000.0,
+        "monthly_income": 64000.0,
+        "employment_months": 28.0,
+        "existing_defaults": 1.0
+      },
+      "s3": {
+        "monthly_income": 65540.0,
+        "monthly_debt_payments": 24650.0
+      },
+      "s4": {
+        "monthly_income": 65500.0,
+        "employment_months": 29.0
+      }
+    }
+  }
+}

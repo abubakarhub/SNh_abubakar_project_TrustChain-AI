@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0012",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0012",
+      "type": "application_form",
+      "timestamp": "2026-10-03",
+      "text": "APPLICANT DETAILS (2026-10-03)\nName            : Nikhil Nair\nEmployer        : Lumen Textiles\nTenure (months) : 117\nMonthly income  : 36000 (INR)\nLoan sought     : 4.4 lakh (INR)\nPast defaults   : None"
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0012",
+      "type": "credit_report",
+      "timestamp": "2026-10-03",
+      "text": "CREDIT BUREAU REPORT (simulated)\nReport date: 2026-10-03\nSubject: Nikhil Nair\nCredit score: 833 (range 300-900)\nAccounts in default: 0\nTotal monthly EMI obligations: Rs 12,700\nEnquiries in last 6 months: 2"
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0012",
+      "type": "bank_statement",
+      "timestamp": "2026-09-07",
+      "text": "Statement of account for Nikhil Nair - month ending 2026-09-07.\nAverage monthly salary credited: INR 34,850. Loan repayments debited this month: INR 11,930. Other debits: INR 4,510. Balance carried forward: INR 55,200."
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0012",
+      "type": "employer_letter",
+      "timestamp": "2026-10-07",
+      "text": "TO WHOM IT MAY CONCERN\nDate: 2026-10-07\nThis is to certify that Nikhil Nair is employed with Lumen Textiles as Lab Technician.\nNet monthly salary: Rs 34,900\nLength of service: 9 years 9 months\nThis letter is issued at the employee's request."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 35000.0,
+      "monthly_debt_payments": 12900.0,
+      "credit_score": 833.0,
+      "employment_months": 117.0,
+      "loan_amount": 440000.0,
+      "existing_defaults": 0.0
+    },
+    "p_default": 0.0202,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": false,
+      "inflation_pct": 0.0,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 440000.0,
+        "monthly_income": 36000.0,
+        "employment_months": 117.0,
+        "existing_defaults": 0.0
+      },
+      "s2": {
+        "credit_score": 833.0,
+        "existing_defaults": 0.0,
+        "monthly_debt_payments": 12700.0
+      },
+      "s3": {
+        "monthly_income": 34850.0,
+        "monthly_debt_payments": 11930.0
+      },
+      "s4": {
+        "monthly_income": 34900.0,
+        "employment_months": 117.0
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0009",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0009",
+      "type": "application_form",
+      "timestamp": "2026-11-13",
+      "text": "Personal Loan Request - 2026-11-13\nI, Arjun Bose, am applying for a loan of INR 270,000 for a two-wheeler. My take-home income is INR 64,000 per month. I have been working at Northway Logistics for 8 years. Number of past defaults on any loan: 3."
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0009",
+      "type": "credit_report",
+      "timestamp": "2026-11-14",
+      "text": "CONSUMER CREDIT FILE | 2026-11-14\nSCORE ............ 576/900\nDEFAULTS ......... 3\nMONTHLY DEBT ..... Rs. 28,900/-\nACTIVE ACCOUNTS .. 6"
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0009",
+      "type": "bank_statement",
+      "timestamp": "2026-10-20",
+      "text": "ACCOUNT SUMMARY as of 2026-10-20\nCREDITS  Salary        62950\nDEBITS   EMI / loans   28080\nDEBITS   Utilities     6340\nBALANCE                134780"
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0009",
+      "type": "employer_letter",
+      "timestamp": "2026-11-15",
+      "text": "TO WHOM IT MAY CONCERN\nDate: 2026-11-15\nThis is to certify that Arjun Bose is employed with Northway Logistics as Accounts Executive.\nNet monthly salary: Rs 61,500\nLength of service: 8 years 2 months\nThis letter is issued at the employee's request."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 62000.0,
+      "monthly_debt_payments": 29000.0,
+      "credit_score": 576.0,
+      "employment_months": 98.0,
+      "loan_amount": 270000.0,
+      "existing_defaults": 3.0
+    },
+    "p_default": 0.7411,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": false,
+      "inflation_pct": 0.0,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 270000.0,
+        "monthly_income": 64000.0,
+        "employment_months": 96.0,
+        "existing_defaults": 3.0
+      },
+      "s2": {
+        "credit_score": 576.0,
+        "existing_defaults": 3.0,
+        "monthly_debt_payments": 28900.0
+      },
+      "s3": {
+        "monthly_income": 62950.0,
+        "monthly_debt_payments": 28080.0
+      },
+      "s4": {
+        "monthly_income": 61500.0,
+        "employment_months": 98.0
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0017",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0017",
+      "type": "application_form",
+      "timestamp": "2026-09-21",
+      "text": "Personal Loan Request - 2026-09-21\nI, Pooja Joshi, am applying for a loan of INR 1,200,000 for a two-wheeler. My take-home income is INR 125,000 per month. I have been working at Brightleaf Foods for 6 years and 4 months. Number of past defaults on any loan: 0."
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0017",
+      "type": "credit_report",
+      "timestamp": "2026-09-21",
+      "text": "CONSUMER CREDIT FILE | 2026-09-21\nSCORE ............ 828/900\nDEFAULTS ......... 0\nMONTHLY DEBT ..... Rs. 39,300/-\nACTIVE ACCOUNTS .. 2"
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0017",
+      "type": "bank_statement",
+      "timestamp": "2026-09-04",
+      "text": "Statement of account for Pooja Joshi - month ending 2026-09-04.\nAverage monthly salary credited: INR 124,640. Loan repayments debited this month: INR 38,670. Other debits: INR 34,000. Balance carried forward: INR 122,550."
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0017",
+      "type": "employer_letter",
+      "timestamp": "2026-09-24",
+      "text": "TO WHOM IT MAY CONCERN\nDate: 2026-09-24\nThis is to certify that Pooja Joshi is employed with Brightleaf Foods as Teacher.\nNet monthly salary: Rs 1,23,900\nLength of service: 6 years 5 months\nThis letter is issued at the employee's request."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 125000.0,
+      "monthly_debt_payments": 40100.0,
+      "credit_score": 828.0,
+      "employment_months": 77.0,
+      "loan_amount": 1200000.0,
+      "existing_defaults": 0.0
+    },
+    "p_default": 0.0269,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": false,
+      "inflation_pct": 0.0,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 1200000.0,
+        "monthly_income": 125000.0,
+        "employment_months": 76.0,
+        "existing_defaults": 0.0
+      },
+      "s2": {
+        "credit_score": 828.0,
+        "existing_defaults": 0.0,
+        "monthly_debt_payments": 39300.0
+      },
+      "s3": {
+        "monthly_income": 124640.0,
+        "monthly_debt_payments": 38670.0
+      },
+      "s4": {
+        "monthly_income": 123900.0,
+        "employment_months": 77.0
+      }
+    }
+  }
+}

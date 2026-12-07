@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0014",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0014",
+      "type": "application_form",
+      "timestamp": "2026-09-14",
+      "text": "APPLICANT DETAILS (2026-09-14)\nName            : Nikhil Das\nEmployer        : Brightleaf Foods\nTenure (months) : 174\nMonthly income  : 47000 (INR)\nLoan sought     : 3.5 lakh (INR)\nPast defaults   : 1"
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0014",
+      "type": "credit_report",
+      "timestamp": "2026-09-16",
+      "text": "CONSUMER CREDIT FILE | 2026-09-16\nSCORE ............ 519/900\nDEFAULTS ......... 1\nMONTHLY DEBT ..... Rs. 23,500/-\nACTIVE ACCOUNTS .. 3"
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0014",
+      "type": "bank_statement",
+      "timestamp": "2026-08-20",
+      "text": "ACCOUNT SUMMARY as of 2026-08-20\nCREDITS  Salary        45900\nDEBITS   EMI / loans   22270\nDEBITS   Utilities     11050\nBALANCE                85370"
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0014",
+      "type": "employer_letter",
+      "timestamp": "2026-09-21",
+      "text": "Brightleaf Foods - Employment Verification (2026-09-21)\nWe confirm that Nikhil Das has been with us for 14 years and 4 months and currently draws a monthly salary of INR 64,100."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 46000.0,
+      "monthly_debt_payments": 24000.0,
+      "credit_score": 519.0,
+      "employment_months": 172.0,
+      "loan_amount": 350000.0,
+      "existing_defaults": 1.0
+    },
+    "p_default": 0.8817,
+    "outcome": "defaulted",
+    "planted": {
+      "employer_income_inflated": true,
+      "inflation_pct": 39.0,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 350000.0,
+        "monthly_income": 47000.0,
+        "employment_months": 174.0,
+        "existing_defaults": 1.0
+      },
+      "s2": {
+        "credit_score": 519.0,
+        "existing_defaults": 1.0,
+        "monthly_debt_payments": 23500.0
+      },
+      "s3": {
+        "monthly_income": 45900.0,
+        "monthly_debt_payments": 22270.0
+      },
+      "s4": {
+        "monthly_income": 64100.0,
+        "employment_months": 172.0
+      }
+    }
+  }
+}

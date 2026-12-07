@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0025",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0025",
+      "type": "application_form",
+      "timestamp": "2026-10-19",
+      "text": "APPLICANT DETAILS (2026-10-19)\nName            : Rohan Patel\nEmployer        : Pinecrest Schools\nTenure (months) : 137\nMonthly income  : 125000 (INR)\nLoan sought     : 16.4 lakh (INR)\nPast defaults   : None"
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0025",
+      "type": "credit_report",
+      "timestamp": "2026-10-21",
+      "text": "CREDIT BUREAU REPORT (simulated)\nReport date: 2026-10-21\nSubject: Rohan Patel\nCredit score: 616 (range 300-900)\nAccounts in default: 0\nTotal monthly EMI obligations: Rs 61,500\nEnquiries in last 6 months: 2"
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0025",
+      "type": "bank_statement",
+      "timestamp": "2025-10-29",
+      "text": "Statement of account for Rohan Patel - month ending 2025-10-29.\nAverage monthly salary credited: INR 104,430. Loan repayments debited this month: INR 38,660. Other debits: INR 23,240. Balance carried forward: INR 242,940."
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0025",
+      "type": "employer_letter",
+      "timestamp": "2026-10-21",
+      "text": "TO WHOM IT MAY CONCERN\nDate: 2026-10-21\nThis is to certify that Rohan Patel is employed with Pinecrest Schools as Accounts Executive.\nNet monthly salary: Rs 1,26,900\nLength of service: 11 years 7 months\nThis letter is issued at the employee's request."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 128000.0,
+      "monthly_debt_payments": 60100.0,
+      "credit_score": 616.0,
+      "employment_months": 139.0,
+      "loan_amount": 1640000.0,
+      "existing_defaults": 0.0
+    },
+    "p_default": 0.534,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": false,
+      "inflation_pct": 0.0,
+      "missing_document": null,
+      "stale_bank_statement": true
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 1640000.0,
+        "monthly_income": 125000.0,
+        "employment_months": 137.0,
+        "existing_defaults": 0.0
+      },
+      "s2": {
+        "credit_score": 616.0,
+        "existing_defaults": 0.0,
+        "monthly_debt_payments": 61500.0
+      },
+      "s3": {
+        "monthly_income": 104430.0,
+        "monthly_debt_payments": 38660.0
+      },
+      "s4": {
+        "monthly_income": 126900.0,
+        "employment_months": 139.0
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0040",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0040",
+      "type": "application_form",
+      "timestamp": "2026-09-24",
+      "text": "APPLICANT DETAILS (2026-09-24)\nName            : Isha Kulkarni\nEmployer        : Northway Logistics\nTenure (months) : 121\nMonthly income  : 136000 (INR)\nLoan sought     : 21.3 lakh (INR)\nPast defaults   : None"
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0040",
+      "type": "credit_report",
+      "timestamp": "2026-09-26",
+      "text": "CONSUMER CREDIT FILE | 2026-09-26\nSCORE ............ 601/900\nDEFAULTS ......... 0\nMONTHLY DEBT ..... Rs. 67,600/-\nACTIVE ACCOUNTS .. 1"
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0040",
+      "type": "bank_statement",
+      "timestamp": "2026-09-13",
+      "text": "ACCOUNT SUMMARY as of 2026-09-13\nCREDITS  Salary        137920\nDEBITS   EMI / loans   71780\nDEBITS   Utilities     25580\nBALANCE                153200"
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0040",
+      "type": "employer_letter",
+      "timestamp": "2026-09-27",
+      "text": "TO WHOM IT MAY CONCERN\nDate: 2026-09-27\nThis is to certify that Isha Kulkarni is employed with Northway Logistics as Sales Manager.\nNet monthly salary: Rs 1,73,200\nLength of service: 10 years\nThis letter is issued at the employee's request."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 136000.0,
+      "monthly_debt_payments": 69500.0,
+      "credit_score": 601.0,
+      "employment_months": 120.0,
+      "loan_amount": 2130000.0,
+      "existing_defaults": 0.0
+    },
+    "p_default": 0.6667,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": true,
+      "inflation_pct": 27.4,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 2130000.0,
+        "monthly_income": 136000.0,
+        "employment_months": 121.0,
+        "existing_defaults": 0.0
+      },
+      "s2": {
+        "credit_score": 601.0,
+        "existing_defaults": 0.0,
+        "monthly_debt_payments": 67600.0
+      },
+      "s3": {
+        "monthly_income": 137920.0,
+        "monthly_debt_payments": 71780.0
+      },
+      "s4": {
+        "monthly_income": 173200.0,
+        "employment_months": 120.0
+      }
+    }
+  }
+}

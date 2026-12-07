@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0031",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0031",
+      "type": "application_form",
+      "timestamp": "2026-10-10",
+      "text": "APPLICANT DETAILS (2026-10-10)\nName            : Ananya Kulkarni\nEmployer        : Pinecrest Schools\nTenure (months) : 151\nMonthly income  : 102000 (INR)\nLoan sought     : 14.6 lakh (INR)\nPast defaults   : None"
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0031",
+      "type": "credit_report",
+      "timestamp": "2026-10-10",
+      "text": "Bureau summary for Ananya Kulkarni, generated 2026-10-10.\nThe applicant's bureau score stands at 769. Records show 0 defaulted account(s). Existing obligations amount to INR 54,800 per month across 6 active accounts."
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0031",
+      "type": "bank_statement",
+      "timestamp": "2026-09-28",
+      "text": "Statement of account for Ananya Kulkarni - month ending 2026-09-28.\nAverage monthly salary credited: INR 107,100. Loan repayments debited this month: INR 54,870. Other debits: INR 14,840. Balance carried forward: INR 129,310."
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0031",
+      "type": "employer_letter",
+      "timestamp": "2026-10-12",
+      "text": "Pinecrest Schools - Employment Verification (2026-10-12)\nWe confirm that Ananya Kulkarni has been with us for 12 years and 6 months and currently draws a monthly salary of INR 157,000."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 105000.0,
+      "monthly_debt_payments": 54400.0,
+      "credit_score": 769.0,
+      "employment_months": 150.0,
+      "loan_amount": 1460000.0,
+      "existing_defaults": 0.0
+    },
+    "p_default": 0.1455,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": true,
+      "inflation_pct": 49.9,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 1460000.0,
+        "monthly_income": 102000.0,
+        "employment_months": 151.0,
+        "existing_defaults": 0.0
+      },
+      "s2": {
+        "credit_score": 769.0,
+        "existing_defaults": 0.0,
+        "monthly_debt_payments": 54800.0
+      },
+      "s3": {
+        "monthly_income": 107100.0,
+        "monthly_debt_payments": 54870.0
+      },
+      "s4": {
+        "monthly_income": 157000.0,
+        "employment_months": 150.0
+      }
+    }
+  }
+}

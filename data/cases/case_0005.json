@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0005",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0005",
+      "type": "application_form",
+      "timestamp": "2026-11-02",
+      "text": "Personal Loan Request - 2026-11-02\nI, Kavya Bose, am applying for a loan of INR 300,000 for medical expenses. My take-home income is INR 57,000 per month. I have been working at Lumen Textiles for 6 years and 8 months. Number of past defaults on any loan: 1."
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0005",
+      "type": "credit_report",
+      "timestamp": "2026-11-04",
+      "text": "CREDIT BUREAU REPORT (simulated)\nReport date: 2026-11-04\nSubject: Kavya Bose\nCredit score: 559 (range 300-900)\nAccounts in default: 1\nTotal monthly EMI obligations: Rs 17,500\nEnquiries in last 6 months: 5"
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0005",
+      "type": "bank_statement",
+      "timestamp": "2026-10-07",
+      "text": "ACCOUNT SUMMARY as of 2026-10-07\nCREDITS  Salary        56980\nDEBITS   EMI / loans   17400\nDEBITS   Utilities     7890\nBALANCE                74560"
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0005",
+      "type": "employer_letter",
+      "timestamp": "2026-11-05",
+      "text": "TO WHOM IT MAY CONCERN\nDate: 2026-11-05\nThis is to certify that Kavya Bose is employed with Lumen Textiles as Lab Technician.\nNet monthly salary: Rs 57,000\nLength of service: 6 years 9 months\nThis letter is issued at the employee's request."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 57000.0,
+      "monthly_debt_payments": 17900.0,
+      "credit_score": 559.0,
+      "employment_months": 81.0,
+      "loan_amount": 300000.0,
+      "existing_defaults": 1.0
+    },
+    "p_default": 0.5823,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": false,
+      "inflation_pct": 0.0,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 300000.0,
+        "monthly_income": 57000.0,
+        "employment_months": 80.0,
+        "existing_defaults": 1.0
+      },
+      "s2": {
+        "credit_score": 559.0,
+        "existing_defaults": 1.0,
+        "monthly_debt_payments": 17500.0
+      },
+      "s3": {
+        "monthly_income": 56980.0,
+        "monthly_debt_payments": 17400.0
+      },
+      "s4": {
+        "monthly_income": 57000.0,
+        "employment_months": 81.0
+      }
+    }
+  }
+}

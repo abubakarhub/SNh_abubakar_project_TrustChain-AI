@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0015",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0015",
+      "type": "application_form",
+      "timestamp": "2026-11-02",
+      "text": "Personal Loan Request - 2026-11-02\nI, Diya Mehta, am applying for a loan of INR 950,000 for home renovation. My take-home income is INR 83,000 per month. I have been working at Harbour Engineering for 8 years and 4 months. Number of past defaults on any loan: 0."
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0015",
+      "type": "credit_report",
+      "timestamp": "2026-11-02",
+      "text": "CREDIT BUREAU REPORT (simulated)\nReport date: 2026-11-02\nSubject: Diya Mehta\nCredit score: 771 (range 300-900)\nAccounts in default: 0\nTotal monthly EMI obligations: Rs 16,000\nEnquiries in last 6 months: 4"
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0015",
+      "type": "bank_statement",
+      "timestamp": "2026-10-15",
+      "text": "BANK STATEMENT SUMMARY\nAccount holder: Diya Mehta\nStatement period ending: 2026-10-15\nSalary credit (Harbour Engineering): Rs 83,250\nTotal EMI debits: Rs 14,710\nClosing balance: Rs 1,57,310"
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0015",
+      "type": "employer_letter",
+      "timestamp": "2026-11-07",
+      "text": "SALARY CERTIFICATE | 2026-11-07\nEmployee: Diya Mehta\nDesignation: Operations Lead\nService period: 101 months\nMonthly take-home pay (Rs.): 120,400"
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 82000.0,
+      "monthly_debt_payments": 15600.0,
+      "credit_score": 771.0,
+      "employment_months": 101.0,
+      "loan_amount": 950000.0,
+      "existing_defaults": 0.0
+    },
+    "p_default": 0.0157,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": true,
+      "inflation_pct": 46.9,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 950000.0,
+        "monthly_income": 83000.0,
+        "employment_months": 100.0,
+        "existing_defaults": 0.0
+      },
+      "s2": {
+        "credit_score": 771.0,
+        "existing_defaults": 0.0,
+        "monthly_debt_payments": 16000.0
+      },
+      "s3": {
+        "monthly_income": 83250.0,
+        "monthly_debt_payments": 14710.0
+      },
+      "s4": {
+        "monthly_income": 120400.0,
+        "employment_months": 101.0
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "case_id": "case_0008",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0008",
+      "type": "application_form",
+      "timestamp": "2026-11-06",
+      "text": "Personal Loan Request - 2026-11-06\nI, Dev Patel, am applying for a loan of INR 1,270,000 for home renovation. My take-home income is INR 150,000 per month. I have been working at Northway Logistics for 4 years. Number of past defaults on any loan: 1."
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0008",
+      "type": "bank_statement",
+      "timestamp": "2026-10-27",
+      "text": "Statement of account for Dev Patel - month ending 2026-10-27.\nAverage monthly salary credited: INR 148,470. Loan repayments debited this month: INR 65,880. Other debits: INR 16,470. Balance carried forward: INR 152,040."
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0008",
+      "type": "employer_letter",
+      "timestamp": "2026-11-11",
+      "text": "TO WHOM IT MAY CONCERN\nDate: 2026-11-11\nThis is to certify that Dev Patel is employed with Northway Logistics as Operations Lead.\nNet monthly salary: Rs 1,48,000\nLength of service: 3 years 11 months\nThis letter is issued at the employee's request."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 148000.0,
+      "monthly_debt_payments": 65000.0,
+      "credit_score": 630.0,
+      "employment_months": 47.0,
+      "loan_amount": 1270000.0,
+      "existing_defaults": 1.0
+    },
+    "p_default": 0.6854,
+    "outcome": "defaulted",
+    "planted": {
+      "employer_income_inflated": false,
+      "inflation_pct": 0.0,
+      "missing_document": "credit_report",
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 1270000.0,
+        "monthly_income": 150000.0,
+        "employment_months": 48.0,
+        "existing_defaults": 1.0
+      },
+      "s3": {
+        "monthly_income": 148470.0,
+        "monthly_debt_payments": 65880.0
+      },
+      "s4": {
+        "monthly_income": 148000.0,
+        "employment_months": 47.0
+      }
+    }
+  }
+}

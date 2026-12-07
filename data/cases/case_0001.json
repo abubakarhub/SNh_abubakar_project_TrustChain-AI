@@ -1,0 +1,59 @@
+{
+  "case_id": "case_0001",
+  "sources": [
+    {
+      "source_id": "s2",
+      "case_id": "case_0001",
+      "type": "credit_report",
+      "timestamp": "2026-09-21",
+      "text": "CONSUMER CREDIT FILE | 2026-09-21\nSCORE ............ 712/900\nDEFAULTS ......... 0\nMONTHLY DEBT ..... Rs. 78,100/-\nACTIVE ACCOUNTS .. 2"
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0001",
+      "type": "bank_statement",
+      "timestamp": "2026-09-13",
+      "text": "BANK STATEMENT SUMMARY\nAccount holder: Rohan Patel\nStatement period ending: 2026-09-13\nSalary credit (Summit Retail): Rs 1,12,960\nTotal EMI debits: Rs 78,270\nClosing balance: Rs 1,31,370"
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0001",
+      "type": "employer_letter",
+      "timestamp": "2026-09-27",
+      "text": "Summit Retail - Employment Verification (2026-09-27)\nWe confirm that Rohan Patel has been with us for 11 years and 1 month and currently draws a monthly salary of INR 165,200."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 115000.0,
+      "monthly_debt_payments": 80200.0,
+      "credit_score": 712.0,
+      "employment_months": 133.0,
+      "loan_amount": 1040000.0,
+      "existing_defaults": 0.0
+    },
+    "p_default": 0.6269,
+    "outcome": "defaulted",
+    "planted": {
+      "employer_income_inflated": true,
+      "inflation_pct": 42.6,
+      "missing_document": "application_form",
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s2": {
+        "credit_score": 712.0,
+        "existing_defaults": 0.0,
+        "monthly_debt_payments": 78100.0
+      },
+      "s3": {
+        "monthly_income": 112960.0,
+        "monthly_debt_payments": 78270.0
+      },
+      "s4": {
+        "monthly_income": 165200.0,
+        "employment_months": 133.0
+      }
+    }
+  }
+}

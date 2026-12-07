@@ -1,0 +1,21 @@
+# secrets
+.env
+
+# local editor config
+.claude/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# web interface: installed packages and the build output
+web/node_modules/
+web/dist/
+
+# generated at runtime (rebuild with the commands in the README)
+data/trustchain.db
+data/traces/
+data/cache/*
+!data/cache/.gitkeep

@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0006",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0006",
+      "type": "application_form",
+      "timestamp": "2026-09-01",
+      "text": "Personal Loan Request - 2026-09-01\nI, Imran Joshi, am applying for a loan of INR 500,000 for a two-wheeler. My take-home income is INR 47,000 per month. I have been working at Orchid Pharma for 7 months. Number of past defaults on any loan: 1."
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0006",
+      "type": "credit_report",
+      "timestamp": "2026-09-01",
+      "text": "Bureau summary for Imran Joshi, generated 2026-09-01.\nThe applicant's bureau score stands at 628. Records show 1 defaulted account(s). Existing obligations amount to INR 13,500 per month across 1 active accounts."
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0006",
+      "type": "bank_statement",
+      "timestamp": "2026-08-12",
+      "text": "Statement of account for Imran Joshi - month ending 2026-08-12.\nAverage monthly salary credited: INR 47,110. Loan repayments debited this month: INR 13,010. Other debits: INR 7,940. Balance carried forward: INR 31,070."
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0006",
+      "type": "employer_letter",
+      "timestamp": "2026-09-08",
+      "text": "TO WHOM IT MAY CONCERN\nDate: 2026-09-08\nThis is to certify that Imran Joshi is employed with Orchid Pharma as Store Supervisor.\nNet monthly salary: Rs 47,200\nLength of service: 7 months\nThis letter is issued at the employee's request."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 47000.0,
+      "monthly_debt_payments": 13100.0,
+      "credit_score": 628.0,
+      "employment_months": 7.0,
+      "loan_amount": 500000.0,
+      "existing_defaults": 1.0
+    },
+    "p_default": 0.5312,
+    "outcome": "defaulted",
+    "planted": {
+      "employer_income_inflated": false,
+      "inflation_pct": 0.0,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 500000.0,
+        "monthly_income": 47000.0,
+        "employment_months": 7.0,
+        "existing_defaults": 1.0
+      },
+      "s2": {
+        "credit_score": 628.0,
+        "existing_defaults": 1.0,
+        "monthly_debt_payments": 13500.0
+      },
+      "s3": {
+        "monthly_income": 47110.0,
+        "monthly_debt_payments": 13010.0
+      },
+      "s4": {
+        "monthly_income": 47200.0,
+        "employment_months": 7.0
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0027",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0027",
+      "type": "application_form",
+      "timestamp": "2026-11-20",
+      "text": "APPLICANT DETAILS (2026-11-20)\nName            : Arjun Joshi\nEmployer        : Northway Logistics\nTenure (months) : 105\nMonthly income  : 42000 (INR)\nLoan sought     : 2.8 lakh (INR)\nPast defaults   : None"
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0027",
+      "type": "credit_report",
+      "timestamp": "2026-11-21",
+      "text": "Bureau summary for Arjun Joshi, generated 2026-11-21.\nThe applicant's bureau score stands at 624. Records show 0 defaulted account(s). Existing obligations amount to INR 16,400 per month across 1 active accounts."
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0027",
+      "type": "bank_statement",
+      "timestamp": "2026-11-05",
+      "text": "ACCOUNT SUMMARY as of 2026-11-05\nCREDITS  Salary        40540\nDEBITS   EMI / loans   16390\nDEBITS   Utilities     8350\nBALANCE                44970"
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0027",
+      "type": "employer_letter",
+      "timestamp": "2026-11-26",
+      "text": "Northway Logistics - Employment Verification (2026-11-26)\nWe confirm that Arjun Joshi has been with us for 8 years and 10 months and currently draws a monthly salary of INR 54,400."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 41000.0,
+      "monthly_debt_payments": 16400.0,
+      "credit_score": 624.0,
+      "employment_months": 106.0,
+      "loan_amount": 280000.0,
+      "existing_defaults": 0.0
+    },
+    "p_default": 0.4182,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": true,
+      "inflation_pct": 33.5,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 280000.0,
+        "monthly_income": 42000.0,
+        "employment_months": 105.0,
+        "existing_defaults": 0.0
+      },
+      "s2": {
+        "credit_score": 624.0,
+        "existing_defaults": 0.0,
+        "monthly_debt_payments": 16400.0
+      },
+      "s3": {
+        "monthly_income": 40540.0,
+        "monthly_debt_payments": 16390.0
+      },
+      "s4": {
+        "monthly_income": 54400.0,
+        "employment_months": 106.0
+      }
+    }
+  }
+}

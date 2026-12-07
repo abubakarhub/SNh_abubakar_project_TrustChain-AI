@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0016",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0016",
+      "type": "application_form",
+      "timestamp": "2026-11-11",
+      "text": "LOAN APPLICATION FORM\nApplication ref: case_0016 | Date: 2026-11-11\nApplicant: Vikram Sharma\nRequested loan amount: Rs 4,20,000\nPurpose: a family wedding\nDeclared monthly income: Rs 70,000\nTime with current employer: 14 years 4 months\nPrevious loan defaults declared: 1\nDeclaration: I confirm the above is true to the best of my knowledge."
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0016",
+      "type": "credit_report",
+      "timestamp": "2026-11-12",
+      "text": "Bureau summary for Vikram Sharma, generated 2026-11-12.\nThe applicant's bureau score stands at 716. Records show 1 defaulted account(s). Existing obligations amount to INR 24,400 per month across 5 active accounts."
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0016",
+      "type": "bank_statement",
+      "timestamp": "2026-10-14",
+      "text": "Statement of account for Vikram Sharma - month ending 2026-10-14.\nAverage monthly salary credited: INR 68,830. Loan repayments debited this month: INR 23,550. Other debits: INR 20,080. Balance carried forward: INR 31,760."
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0016",
+      "type": "employer_letter",
+      "timestamp": "2026-11-13",
+      "text": "SALARY CERTIFICATE | 2026-11-13\nEmployee: Vikram Sharma\nDesignation: Site Engineer\nService period: 171 months\nMonthly take-home pay (Rs.): 95,500"
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 69000.0,
+      "monthly_debt_payments": 24300.0,
+      "credit_score": 716.0,
+      "employment_months": 171.0,
+      "loan_amount": 420000.0,
+      "existing_defaults": 1.0
+    },
+    "p_default": 0.0909,
+    "outcome": "defaulted",
+    "planted": {
+      "employer_income_inflated": true,
+      "inflation_pct": 37.9,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 420000.0,
+        "monthly_income": 70000.0,
+        "employment_months": 172.0,
+        "existing_defaults": 1.0
+      },
+      "s2": {
+        "credit_score": 716.0,
+        "existing_defaults": 1.0,
+        "monthly_debt_payments": 24400.0
+      },
+      "s3": {
+        "monthly_income": 68830.0,
+        "monthly_debt_payments": 23550.0
+      },
+      "s4": {
+        "monthly_income": 95500.0,
+        "employment_months": 171.0
+      }
+    }
+  }
+}

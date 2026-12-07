@@ -1,0 +1,61 @@
+{
+  "case_id": "case_0029",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0029",
+      "type": "application_form",
+      "timestamp": "2026-09-08",
+      "text": "Personal Loan Request - 2026-09-08\nI, Arjun Sharma, am applying for a loan of INR 520,000 for medical expenses. My take-home income is INR 54,000 per month. I have been working at Pinecrest Schools for 1 year and 3 months. Number of past defaults on any loan: 1."
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0029",
+      "type": "credit_report",
+      "timestamp": "2026-09-09",
+      "text": "CONSUMER CREDIT FILE | 2026-09-09\nSCORE ............ 524/900\nDEFAULTS ......... 1\nMONTHLY DEBT ..... Rs. 22,400/-\nACTIVE ACCOUNTS .. 1"
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0029",
+      "type": "employer_letter",
+      "timestamp": "2026-09-11",
+      "text": "TO WHOM IT MAY CONCERN\nDate: 2026-09-11\nThis is to certify that Arjun Sharma is employed with Pinecrest Schools as Site Engineer.\nNet monthly salary: Rs 77,400\nLength of service: 1 year 3 months\nThis letter is issued at the employee's request."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 54000.0,
+      "monthly_debt_payments": 21800.0,
+      "credit_score": 524.0,
+      "employment_months": 15.0,
+      "loan_amount": 520000.0,
+      "existing_defaults": 1.0
+    },
+    "p_default": 0.9286,
+    "outcome": "defaulted",
+    "planted": {
+      "employer_income_inflated": true,
+      "inflation_pct": 44.2,
+      "missing_document": "bank_statement",
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 520000.0,
+        "monthly_income": 54000.0,
+        "employment_months": 15.0,
+        "existing_defaults": 1.0
+      },
+      "s2": {
+        "credit_score": 524.0,
+        "existing_defaults": 1.0,
+        "monthly_debt_payments": 22400.0
+      },
+      "s4": {
+        "monthly_income": 77400.0,
+        "employment_months": 15.0
+      }
+    }
+  }
+}

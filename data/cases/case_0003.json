@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0003",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0003",
+      "type": "application_form",
+      "timestamp": "2026-10-25",
+      "text": "LOAN APPLICATION FORM\nApplication ref: case_0003 | Date: 2026-10-25\nApplicant: Dev Kulkarni\nRequested loan amount: Rs 4,70,000\nPurpose: medical expenses\nDeclared monthly income: Rs 39,000\nTime with current employer: 10 years 4 months\nPrevious loan defaults declared: 0\nDeclaration: I confirm the above is true to the best of my knowledge."
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0003",
+      "type": "credit_report",
+      "timestamp": "2026-10-27",
+      "text": "Bureau summary for Dev Kulkarni, generated 2026-10-27.\nThe applicant's bureau score stands at 679. Records show 0 defaulted account(s). Existing obligations amount to INR 17,800 per month across 2 active accounts."
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0003",
+      "type": "bank_statement",
+      "timestamp": "2026-10-03",
+      "text": "BANK STATEMENT SUMMARY\nAccount holder: Dev Kulkarni\nStatement period ending: 2026-10-03\nSalary credit (Summit Retail): Rs 38,760\nTotal EMI debits: Rs 16,790\nClosing balance: Rs 79,530"
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0003",
+      "type": "employer_letter",
+      "timestamp": "2026-10-26",
+      "text": "Summit Retail - Employment Verification (2026-10-26)\nWe confirm that Dev Kulkarni has been with us for 10 years and 5 months and currently draws a monthly salary of INR 37,900."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 38000.0,
+      "monthly_debt_payments": 17300.0,
+      "credit_score": 679.0,
+      "employment_months": 125.0,
+      "loan_amount": 470000.0,
+      "existing_defaults": 0.0
+    },
+    "p_default": 0.2844,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": false,
+      "inflation_pct": 0.0,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 470000.0,
+        "monthly_income": 39000.0,
+        "employment_months": 124.0,
+        "existing_defaults": 0.0
+      },
+      "s2": {
+        "credit_score": 679.0,
+        "existing_defaults": 0.0,
+        "monthly_debt_payments": 17800.0
+      },
+      "s3": {
+        "monthly_income": 38760.0,
+        "monthly_debt_payments": 16790.0
+      },
+      "s4": {
+        "monthly_income": 37900.0,
+        "employment_months": 125.0
+      }
+    }
+  }
+}

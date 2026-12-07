@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0007",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0007",
+      "type": "application_form",
+      "timestamp": "2026-10-10",
+      "text": "LOAN APPLICATION FORM\nApplication ref: case_0007 | Date: 2026-10-10\nApplicant: Pooja Sharma\nRequested loan amount: Rs 9,20,000\nPurpose: a two-wheeler\nDeclared monthly income: Rs 1,45,000\nTime with current employer: 7 years 2 months\nPrevious loan defaults declared: 1\nDeclaration: I confirm the above is true to the best of my knowledge."
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0007",
+      "type": "credit_report",
+      "timestamp": "2026-10-11",
+      "text": "CREDIT BUREAU REPORT (simulated)\nReport date: 2026-10-11\nSubject: Pooja Sharma\nCredit score: 615 (range 300-900)\nAccounts in default: 1\nTotal monthly EMI obligations: Rs 73,900\nEnquiries in last 6 months: 0"
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0007",
+      "type": "bank_statement",
+      "timestamp": "2026-09-22",
+      "text": "ACCOUNT SUMMARY as of 2026-09-22\nCREDITS  Salary        141670\nDEBITS   EMI / loans   74310\nDEBITS   Utilities     32850\nBALANCE                73530"
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0007",
+      "type": "employer_letter",
+      "timestamp": "2026-10-14",
+      "text": "Orchid Pharma - Employment Verification (2026-10-14)\nWe confirm that Pooja Sharma has been with us for 7 years and 3 months and currently draws a monthly salary of INR 142,700."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 144000.0,
+      "monthly_debt_payments": 72100.0,
+      "credit_score": 615.0,
+      "employment_months": 87.0,
+      "loan_amount": 920000.0,
+      "existing_defaults": 1.0
+    },
+    "p_default": 0.71,
+    "outcome": "defaulted",
+    "planted": {
+      "employer_income_inflated": false,
+      "inflation_pct": 0.0,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 920000.0,
+        "monthly_income": 145000.0,
+        "employment_months": 86.0,
+        "existing_defaults": 1.0
+      },
+      "s2": {
+        "credit_score": 615.0,
+        "existing_defaults": 1.0,
+        "monthly_debt_payments": 73900.0
+      },
+      "s3": {
+        "monthly_income": 141670.0,
+        "monthly_debt_payments": 74310.0
+      },
+      "s4": {
+        "monthly_income": 142700.0,
+        "employment_months": 87.0
+      }
+    }
+  }
+}

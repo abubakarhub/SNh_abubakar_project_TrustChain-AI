@@ -1,0 +1,72 @@
+{
+  "case_id": "case_0018",
+  "sources": [
+    {
+      "source_id": "s1",
+      "case_id": "case_0018",
+      "type": "application_form",
+      "timestamp": "2026-11-13",
+      "text": "LOAN APPLICATION FORM\nApplication ref: case_0018 | Date: 2026-11-13\nApplicant: Rohan Sharma\nRequested loan amount: Rs 17,20,000\nPurpose: home renovation\nDeclared monthly income: Rs 1,22,000\nTime with current employer: 4 years 9 months\nPrevious loan defaults declared: 1\nDeclaration: I confirm the above is true to the best of my knowledge."
+    },
+    {
+      "source_id": "s2",
+      "case_id": "case_0018",
+      "type": "credit_report",
+      "timestamp": "2026-11-15",
+      "text": "CREDIT BUREAU REPORT (simulated)\nReport date: 2026-11-15\nSubject: Rohan Sharma\nCredit score: 728 (range 300-900)\nAccounts in default: 1\nTotal monthly EMI obligations: Rs 39,500\nEnquiries in last 6 months: 3"
+    },
+    {
+      "source_id": "s3",
+      "case_id": "case_0018",
+      "type": "bank_statement",
+      "timestamp": "2026-10-26",
+      "text": "ACCOUNT SUMMARY as of 2026-10-26\nCREDITS  Salary        125180\nDEBITS   EMI / loans   37480\nDEBITS   Utilities     19830\nBALANCE                169050"
+    },
+    {
+      "source_id": "s4",
+      "case_id": "case_0018",
+      "type": "employer_letter",
+      "timestamp": "2026-11-18",
+      "text": "Kestrel Software - Employment Verification (2026-11-18)\nWe confirm that Rohan Sharma has been with us for 4 years and 8 months and currently draws a monthly salary of INR 172,600."
+    }
+  ],
+  "ground_truth": {
+    "profile": {
+      "monthly_income": 125000.0,
+      "monthly_debt_payments": 39700.0,
+      "credit_score": 728.0,
+      "employment_months": 56.0,
+      "loan_amount": 1720000.0,
+      "existing_defaults": 1.0
+    },
+    "p_default": 0.1419,
+    "outcome": "repaid",
+    "planted": {
+      "employer_income_inflated": true,
+      "inflation_pct": 38.2,
+      "missing_document": null,
+      "stale_bank_statement": false
+    },
+    "stated": {
+      "s1": {
+        "loan_amount": 1720000.0,
+        "monthly_income": 122000.0,
+        "employment_months": 57.0,
+        "existing_defaults": 1.0
+      },
+      "s2": {
+        "credit_score": 728.0,
+        "existing_defaults": 1.0,
+        "monthly_debt_payments": 39500.0
+      },
+      "s3": {
+        "monthly_income": 125180.0,
+        "monthly_debt_payments": 37480.0
+      },
+      "s4": {
+        "monthly_income": 172600.0,
+        "employment_months": 56.0
+      }
+    }
+  }
+}

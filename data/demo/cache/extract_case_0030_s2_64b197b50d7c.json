@@ -1,0 +1,19 @@
+{
+  "claims": [
+    {
+      "field": "credit_score",
+      "value": 713.0,
+      "quote": "713"
+    },
+    {
+      "field": "existing_defaults",
+      "value": 0.0,
+      "quote": "0"
+    },
+    {
+      "field": "monthly_debt_payments",
+      "value": 23700.0,
+      "quote": "INR 23,700"
+    }
+  ]
+}

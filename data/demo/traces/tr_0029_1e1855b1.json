@@ -1,0 +1,230 @@
+{
+  "trace_id": "tr_0029_1e1855b1",
+  "case_id": "case_0029",
+  "created_at": "2026-12-08T19:47:54+05:30",
+  "policy_version": "v1",
+  "extractor": "regex",
+  "sources": [
+    {
+      "source_id": "s1",
+      "type": "application_form",
+      "timestamp": "2026-09-08",
+      "reliability": 0.8462,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s2",
+      "type": "credit_report",
+      "timestamp": "2026-09-09",
+      "reliability": 0.8,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s4",
+      "type": "employer_letter",
+      "timestamp": "2026-09-11",
+      "reliability": 0.6111,
+      "stale": false,
+      "extracted_by": "regex"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "field": "monthly_income",
+      "value": 54000.0,
+      "source_id": "s1",
+      "quote": "take-home income is INR 54,000",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c2",
+      "field": "employment_months",
+      "value": 15.0,
+      "source_id": "s1",
+      "quote": "working at Pinecrest Schools for 1 year and 3 months",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c3",
+      "field": "loan_amount",
+      "value": 520000.0,
+      "source_id": "s1",
+      "quote": "loan of INR 520,000",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c4",
+      "field": "existing_defaults",
+      "value": 1.0,
+      "source_id": "s1",
+      "quote": "past defaults on any loan: 1",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c5",
+      "field": "monthly_debt_payments",
+      "value": 22400.0,
+      "source_id": "s2",
+      "quote": "MONTHLY DEBT ..... Rs. 22,400",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c6",
+      "field": "credit_score",
+      "value": 524.0,
+      "source_id": "s2",
+      "quote": "SCORE ............ 524",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c7",
+      "field": "existing_defaults",
+      "value": 1.0,
+      "source_id": "s2",
+      "quote": "DEFAULTS ......... 1",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c8",
+      "field": "monthly_income",
+      "value": 77400.0,
+      "source_id": "s4",
+      "quote": "monthly salary: Rs 77,400",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c9",
+      "field": "employment_months",
+      "value": 15.0,
+      "source_id": "s4",
+      "quote": "Length of service: 1 year 3 months",
+      "quote_verified": true
+    }
+  ],
+  "unverified_claim_ids": [],
+  "conflicts": [
+    {
+      "field": "monthly_income",
+      "claim_ids": [
+        "c1",
+        "c8"
+      ],
+      "gap_pct": 30.2,
+      "trusted_claim_id": "c1",
+      "resolution": "trusted c1 application_form 0.85: highest source reliability (others: c8 employer_letter 0.61)"
+    }
+  ],
+  "missing": [],
+  "missing_documents": [
+    "bank_statement"
+  ],
+  "factors": [
+    {
+      "name": "debt_to_income",
+      "value": 0.4148,
+      "signal": -0.037,
+      "weight": 3.0,
+      "contribution": -0.111,
+      "based_on": [
+        "c1",
+        "c5"
+      ],
+      "note": ""
+    },
+    {
+      "name": "credit_score",
+      "value": 0.3733,
+      "signal": -0.78,
+      "weight": 2.5,
+      "contribution": -1.95,
+      "based_on": [
+        "c6"
+      ],
+      "note": ""
+    },
+    {
+      "name": "employment_stability",
+      "value": 0.125,
+      "signal": -0.25,
+      "weight": 1.0,
+      "contribution": -0.25,
+      "based_on": [
+        "c2",
+        "c9"
+      ],
+      "note": ""
+    },
+    {
+      "name": "verification_strength",
+      "value": 0.3333,
+      "signal": 0.3333,
+      "weight": 0.8,
+      "contribution": 0.2666,
+      "based_on": [
+        "c2",
+        "c9",
+        "c4",
+        "c7"
+      ],
+      "note": "confirmed by 2+ sources: employment_months, existing_defaults"
+    }
+  ],
+  "score": -2.0444,
+  "p_approve": 0.1146,
+  "raw_confidence": 0.493,
+  "calibrated_confidence": 0.807,
+  "calibration": "platt(a=7.317, b=-2.177, fitted on 12 outcomes)",
+  "policy": {
+    "version": "v1",
+    "thresholds": {
+      "approve_at": 0.65,
+      "reject_at": 0.35,
+      "min_confidence": 0.6,
+      "conflict_gap_pct": 15.0,
+      "confidence_penalty_per_conflict": 0.15,
+      "stale_after_days": 120.0,
+      "stale_discount": 0.5
+    },
+    "weights": {
+      "debt_to_income": 3.0,
+      "credit_score": 2.5,
+      "employment_stability": 1.0,
+      "verification_strength": 0.8
+    },
+    "checks": [
+      {
+        "constraint": "approval score high enough to approve",
+        "rule": "p_approve >= 0.65",
+        "actual": 0.1146,
+        "passed": false
+      },
+      {
+        "constraint": "approval score low enough to reject",
+        "rule": "p_approve <= 0.35",
+        "actual": 0.1146,
+        "passed": true
+      },
+      {
+        "constraint": "confidence high enough to decide without a human",
+        "rule": "calibrated_confidence >= 0.60",
+        "actual": 0.807,
+        "passed": true
+      }
+    ],
+    "applied": "reject: the approval score cleared the reject cut-off and confidence cleared the minimum"
+  },
+  "decision": "reject",
+  "explanation": "Rejected: the approval score is only 0.11 and confidence is 0.81. Among the factors, verification_strength helped most (+0.27) (c2, c9, c4, c7) and credit_score counted most against (-1.95) (c6). Sources conflict: monthly_income differs by 30% across c1, c8, and c1 was trusted. No required information is missing.",
+  "explanation_by": "template",
+  "outcome": {
+    "actual": "defaulted",
+    "correct_decision": "reject",
+    "was_correct": true,
+    "recorded_at": "2026-12-08T19:47:54+05:30",
+    "reliability_updates": []
+  },
+  "attribution": null
+}

@@ -1,0 +1,19 @@
+{
+  "claims": [
+    {
+      "field": "credit_score",
+      "value": 576.0,
+      "quote": "576"
+    },
+    {
+      "field": "existing_defaults",
+      "value": 3.0,
+      "quote": "3"
+    },
+    {
+      "field": "monthly_debt_payments",
+      "value": 28900.0,
+      "quote": "28,900"
+    }
+  ]
+}

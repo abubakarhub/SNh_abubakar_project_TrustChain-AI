@@ -1,0 +1,3 @@
+{
+  "explanation": "The model refers the application because the approval probability is low (0.1082) and confidence is below the required 0.60 (0.5224) (policy checks). The dominant negative factor is a high debt‑to‑income ratio (0.6396) derived from income and debt claims (c1, c8, c10, c7, c9), and the credit score of 610 also drags the score down (c5). Employment stability is modestly positive (0.3208) based on tenure claims (c3, c11), and verification strength is good (c1, c8, c10, c7, c9, c3, c11, c4, c6) but does not offset the negatives. Additionally, the loan amount is missing or unverified (c2), which contributes to the need for human review."
+}

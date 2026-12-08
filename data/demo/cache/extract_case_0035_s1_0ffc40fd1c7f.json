@@ -1,0 +1,24 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 133000.0,
+      "quote": "My take-home income is INR 133,000 per month."
+    },
+    {
+      "field": "loan_amount",
+      "value": 1360000.0,
+      "quote": "I am applying for a loan of INR 1,360,000"
+    },
+    {
+      "field": "employment_months",
+      "value": 39.0,
+      "quote": "I have been working at Kestrel Software for 3 years and 3 months."
+    },
+    {
+      "field": "existing_defaults",
+      "value": 0.0,
+      "quote": "Number of past defaults on any loan: 0."
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "trace_id": "tr_0019_70762767",
+  "case_id": "case_0019",
+  "created_at": "2026-12-08T19:47:54+05:30",
+  "policy_version": "v1",
+  "extractor": "regex",
+  "sources": [
+    {
+      "source_id": "s1",
+      "type": "application_form",
+      "timestamp": "2026-09-07",
+      "reliability": 0.8462,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s3",
+      "type": "bank_statement",
+      "timestamp": "2026-08-30",
+      "reliability": 0.8462,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s4",
+      "type": "employer_letter",
+      "timestamp": "2026-09-11",
+      "reliability": 0.5789,
+      "stale": false,
+      "extracted_by": "regex"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "field": "monthly_income",
+      "value": 64000.0,
+      "source_id": "s1",
+      "quote": "monthly income: Rs 64,000",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c2",
+      "field": "employment_months",
+      "value": 28.0,
+      "source_id": "s1",
+      "quote": "Time with current employer: 2 years 4 months",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c3",
+      "field": "loan_amount",
+      "value": 690000.0,
+      "source_id": "s1",
+      "quote": "loan amount: Rs 6,90,000",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c4",
+      "field": "existing_defaults",
+      "value": 1.0,
+      "source_id": "s1",
+      "quote": "defaults declared: 1",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c5",
+      "field": "monthly_income",
+      "value": 65540.0,
+      "source_id": "s3",
+      "quote": "CREDITS  Salary        65540",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c6",
+      "field": "monthly_debt_payments",
+      "value": 24650.0,
+      "source_id": "s3",
+      "quote": "EMI / loans   24650",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c7",
+      "field": "monthly_income",
+      "value": 65500.0,
+      "source_id": "s4",
+      "quote": "monthly salary: Rs 65,500",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c8",
+      "field": "employment_months",
+      "value": 29.0,
+      "source_id": "s4",
+      "quote": "Length of service: 2 years 5 months",
+      "quote_verified": true
+    }
+  ],
+  "unverified_claim_ids": [],
+  "conflicts": [],
+  "missing": [
+    "credit_score"
+  ],
+  "missing_documents": [
+    "credit_report"
+  ],
+  "factors": [
+    {
+      "name": "debt_to_income",
+      "value": 0.3795,
+      "signal": 0.0513,
+      "weight": 3.0,
+      "contribution": 0.1539,
+      "based_on": [
+        "c1",
+        "c5",
+        "c7",
+        "c6"
+      ],
+      "note": ""
+    },
+    {
+      "name": "credit_score",
+      "value": null,
+      "signal": 0.0,
+      "weight": 2.5,
+      "contribution": 0.0,
+      "based_on": [],
+      "note": "not computed: credit_score missing"
+    },
+    {
+      "name": "employment_stability",
+      "value": 0.2367,
+      "signal": -0.0904,
+      "weight": 1.0,
+      "contribution": -0.0904,
+      "based_on": [
+        "c2",
+        "c8"
+      ],
+      "note": ""
+    },
+    {
+      "name": "verification_strength",
+      "value": 0.3333,
+      "signal": 0.3333,
+      "weight": 0.8,
+      "contribution": 0.2666,
+      "based_on": [
+        "c1",
+        "c5",
+        "c7",
+        "c2",
+        "c8"
+      ],
+      "note": "confirmed by 2+ sources: monthly_income, employment_months"
+    }
+  ],
+  "score": 0.3301,
+  "p_approve": 0.5818,
+  "raw_confidence": 0.1032,
+  "calibrated_confidence": 0.1908,
+  "calibration": "platt(a=8.227, b=-2.294, fitted on 15 outcomes)",
+  "policy": {
+    "version": "v1",
+    "thresholds": {
+      "approve_at": 0.65,
+      "reject_at": 0.35,
+      "min_confidence": 0.6,
+      "conflict_gap_pct": 15.0,
+      "confidence_penalty_per_conflict": 0.15,
+      "stale_after_days": 120.0,
+      "stale_discount": 0.5
+    },
+    "weights": {
+      "debt_to_income": 3.0,
+      "credit_score": 2.5,
+      "employment_stability": 1.0,
+      "verification_strength": 0.8
+    },
+    "checks": [
+      {
+        "constraint": "approval score high enough to approve",
+        "rule": "p_approve >= 0.65",
+        "actual": 0.5818,
+        "passed": false
+      },
+      {
+        "constraint": "approval score low enough to reject",
+        "rule": "p_approve <= 0.35",
+        "actual": 0.5818,
+        "passed": false
+      },
+      {
+        "constraint": "confidence high enough to decide without a human",
+        "rule": "calibrated_confidence >= 0.60",
+        "actual": 0.1908,
+        "passed": false
+      }
+    ],
+    "applied": "refer: the approval score is between the reject and approve cut-offs and confidence is below the minimum for an automatic verdict"
+  },
+  "decision": "refer",
+  "explanation": "Referred to a human: the approval score 0.58 is between the reject and approve cut-offs. Among the factors, verification_strength helped most (+0.27) (c1, c5, c7, c2, c8) and employment_stability counted most against (-0.09) (c2, c8). No sources conflict. Missing information: credit_score.",
+  "explanation_by": "template",
+  "outcome": {
+    "actual": "repaid",
+    "correct_decision": "approve",
+    "was_correct": null,
+    "recorded_at": "2026-12-08T19:47:54+05:30",
+    "reliability_updates": [
+      {
+        "rule": "agreement",
+        "claim_id": "c1",
+        "source_type": "application_form",
+        "helped": true,
+        "reason": "monthly_income 64,000 is 2% from the 2 other documents (65,520), which agree with each other: agrees"
+      },
+      {
+        "rule": "agreement",
+        "claim_id": "c5",
+        "source_type": "bank_statement",
+        "helped": true,
+        "reason": "monthly_income 65,540 is 1% from the 2 other documents (64,750), which agree with each other: agrees"
+      },
+      {
+        "rule": "agreement",
+        "claim_id": "c7",
+        "source_type": "employer_letter",
+        "helped": true,
+        "reason": "monthly_income 65,500 is 1% from the 2 other documents (64,770), which agree with each other: agrees"
+      }
+    ]
+  },
+  "attribution": null
+}

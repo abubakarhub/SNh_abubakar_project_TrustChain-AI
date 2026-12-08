@@ -1,0 +1,3 @@
+{
+  "explanation": "The application is referred because the approval probability (0.5157) lies between the approve (0.65) and reject (0.35) cut‑offs (c5). The main negative driver is a high debt‑to‑income ratio of 0.607, which contributes -1.55 to the score (c1, c6, c8, c9). Positive factors include a solid credit score of 738 and stable employment of 66 months, but they do not outweigh the debt burden (c5, c2, c11). Confidence in the automated decision is very low (0.025), below the 0.60 minimum, so a human review is required."
+}

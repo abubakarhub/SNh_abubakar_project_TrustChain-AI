@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 52090.0,
+      "quote": "Salary credit (Brightleaf Foods): Rs 52,090"
+    },
+    {
+      "field": "monthly_debt_payments",
+      "value": 18690.0,
+      "quote": "Total EMI debits: Rs 18,690"
+    }
+  ]
+}

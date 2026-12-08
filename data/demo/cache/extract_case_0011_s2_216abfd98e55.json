@@ -1,0 +1,19 @@
+{
+  "claims": [
+    {
+      "field": "credit_score",
+      "value": 806.0,
+      "quote": "bureau score stands at 806"
+    },
+    {
+      "field": "existing_defaults",
+      "value": 1.0,
+      "quote": "Records show 1 defaulted account(s)"
+    },
+    {
+      "field": "monthly_debt_payments",
+      "value": 17400.0,
+      "quote": "Existing obligations amount to INR 17,400 per month"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "explanation": "The application is referred because the approval probability is low (p_approve 0.1541) and the confidence (0.5534) is below the required 0.60 for an automatic decision (policy check). Key risk factors are a high debt‑to‑income ratio (based on monthly income claims c1, c8, c10 and debt claims c5, c9) and a modest credit score (c6), while employment stability is limited (c2, c11). Verification strength is moderate, confirmed by multiple sources for income, debt, employment and defaults (c1, c8, c10, c5, c9, c2, c11, c4, c7). No conflicts or missing information were identified, but the low confidence triggers a referral."
+}

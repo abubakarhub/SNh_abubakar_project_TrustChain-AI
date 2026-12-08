@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 102400.0,
+      "quote": "Monthly take-home pay (Rs.): 102,400"
+    },
+    {
+      "field": "employment_months",
+      "value": 179.0,
+      "quote": "Service period: 179 months"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 45480.0,
+      "quote": "Average monthly salary credited: INR 45,480."
+    },
+    {
+      "field": "monthly_debt_payments",
+      "value": 20860.0,
+      "quote": "Loan repayments debited this month: INR 20,860."
+    }
+  ]
+}

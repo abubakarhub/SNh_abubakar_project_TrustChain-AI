@@ -1,0 +1,266 @@
+{
+  "trace_id": "tr_0015_0c30223d",
+  "case_id": "case_0015",
+  "created_at": "2026-12-08T19:47:54+05:30",
+  "policy_version": "v1",
+  "extractor": "regex",
+  "sources": [
+    {
+      "source_id": "s1",
+      "type": "application_form",
+      "timestamp": "2026-11-02",
+      "reliability": 0.8462,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s2",
+      "type": "credit_report",
+      "timestamp": "2026-11-02",
+      "reliability": 0.8,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s3",
+      "type": "bank_statement",
+      "timestamp": "2026-10-15",
+      "reliability": 0.8462,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s4",
+      "type": "employer_letter",
+      "timestamp": "2026-11-07",
+      "reliability": 0.6111,
+      "stale": false,
+      "extracted_by": "regex"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "field": "monthly_income",
+      "value": 83000.0,
+      "source_id": "s1",
+      "quote": "take-home income is INR 83,000",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c2",
+      "field": "employment_months",
+      "value": 100.0,
+      "source_id": "s1",
+      "quote": "working at Harbour Engineering for 8 years and 4 months",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c3",
+      "field": "loan_amount",
+      "value": 950000.0,
+      "source_id": "s1",
+      "quote": "loan of INR 950,000",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c4",
+      "field": "existing_defaults",
+      "value": 0.0,
+      "source_id": "s1",
+      "quote": "past defaults on any loan: 0",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c5",
+      "field": "monthly_debt_payments",
+      "value": 16000.0,
+      "source_id": "s2",
+      "quote": "EMI obligations: Rs 16,000",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c6",
+      "field": "credit_score",
+      "value": 771.0,
+      "source_id": "s2",
+      "quote": "Credit score: 771",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c7",
+      "field": "existing_defaults",
+      "value": 0.0,
+      "source_id": "s2",
+      "quote": "Accounts in default: 0",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c8",
+      "field": "monthly_income",
+      "value": 83250.0,
+      "source_id": "s3",
+      "quote": "Salary credit (Harbour Engineering): Rs 83,250",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c9",
+      "field": "monthly_debt_payments",
+      "value": 14710.0,
+      "source_id": "s3",
+      "quote": "EMI debits: Rs 14,710",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c10",
+      "field": "monthly_income",
+      "value": 120400.0,
+      "source_id": "s4",
+      "quote": "take-home pay (Rs.): 120,400",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c11",
+      "field": "employment_months",
+      "value": 101.0,
+      "source_id": "s4",
+      "quote": "Service period: 101 months",
+      "quote_verified": true
+    }
+  ],
+  "unverified_claim_ids": [],
+  "conflicts": [
+    {
+      "field": "monthly_income",
+      "claim_ids": [
+        "c1",
+        "c8",
+        "c10"
+      ],
+      "gap_pct": 31.1,
+      "trusted_claim_id": "c1",
+      "resolution": "trusted c1 application_form 0.85: reliability tied, so the newest document (2026-11-02) wins (others: c8 bank_statement 0.85; c10 employer_letter 0.61)"
+    }
+  ],
+  "missing": [],
+  "missing_documents": [],
+  "factors": [
+    {
+      "name": "debt_to_income",
+      "value": 0.1848,
+      "signal": 0.538,
+      "weight": 3.0,
+      "contribution": 1.614,
+      "based_on": [
+        "c1",
+        "c5",
+        "c9"
+      ],
+      "note": ""
+    },
+    {
+      "name": "credit_score",
+      "value": 0.785,
+      "signal": 0.455,
+      "weight": 2.5,
+      "contribution": 1.1375,
+      "based_on": [
+        "c6"
+      ],
+      "note": ""
+    },
+    {
+      "name": "employment_stability",
+      "value": 0.8368,
+      "signal": 0.7669,
+      "weight": 1.0,
+      "contribution": 0.7669,
+      "based_on": [
+        "c2",
+        "c11"
+      ],
+      "note": ""
+    },
+    {
+      "name": "verification_strength",
+      "value": 0.6667,
+      "signal": 0.6667,
+      "weight": 0.8,
+      "contribution": 0.5334,
+      "based_on": [
+        "c1",
+        "c8",
+        "c5",
+        "c9",
+        "c2",
+        "c11",
+        "c4",
+        "c7"
+      ],
+      "note": "confirmed by 2+ sources: monthly_income, monthly_debt_payments, employment_months, existing_defaults"
+    }
+  ],
+  "score": 4.0518,
+  "p_approve": 0.9829,
+  "raw_confidence": 0.6369,
+  "calibrated_confidence": 0.9368,
+  "calibration": "platt(a=7.686, b=-2.198, fitted on 13 outcomes)",
+  "policy": {
+    "version": "v1",
+    "thresholds": {
+      "approve_at": 0.65,
+      "reject_at": 0.35,
+      "min_confidence": 0.6,
+      "conflict_gap_pct": 15.0,
+      "confidence_penalty_per_conflict": 0.15,
+      "stale_after_days": 120.0,
+      "stale_discount": 0.5
+    },
+    "weights": {
+      "debt_to_income": 3.0,
+      "credit_score": 2.5,
+      "employment_stability": 1.0,
+      "verification_strength": 0.8
+    },
+    "checks": [
+      {
+        "constraint": "approval score high enough to approve",
+        "rule": "p_approve >= 0.65",
+        "actual": 0.9829,
+        "passed": true
+      },
+      {
+        "constraint": "approval score low enough to reject",
+        "rule": "p_approve <= 0.35",
+        "actual": 0.9829,
+        "passed": false
+      },
+      {
+        "constraint": "confidence high enough to decide without a human",
+        "rule": "calibrated_confidence >= 0.60",
+        "actual": 0.9368,
+        "passed": true
+      }
+    ],
+    "applied": "approve: the approval score cleared the approve cut-off and confidence cleared the minimum"
+  },
+  "decision": "approve",
+  "explanation": "Approved: the approval score is 0.98 and confidence is 0.94. Among the factors, debt_to_income helped most (+1.61) (c1, c5, c9). Sources conflict: monthly_income differs by 31% across c1, c8, c10, and c1 was trusted. No required information is missing.",
+  "explanation_by": "template",
+  "outcome": {
+    "actual": "repaid",
+    "correct_decision": "approve",
+    "was_correct": true,
+    "recorded_at": "2026-12-08T19:47:54+05:30",
+    "reliability_updates": [
+      {
+        "rule": "agreement",
+        "claim_id": "c10",
+        "source_type": "employer_letter",
+        "helped": false,
+        "reason": "monthly_income 120,400 is 31% from the 2 other documents (83,125), which agree with each other: contradicts them"
+      }
+    ]
+  },
+  "attribution": null
+}

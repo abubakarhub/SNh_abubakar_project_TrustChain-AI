@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 125410.0,
+      "quote": "Salary credit (Northway Logistics): Rs 1,25,410"
+    },
+    {
+      "field": "monthly_debt_payments",
+      "value": 22540.0,
+      "quote": "Total EMI debits: Rs 22,540"
+    }
+  ]
+}

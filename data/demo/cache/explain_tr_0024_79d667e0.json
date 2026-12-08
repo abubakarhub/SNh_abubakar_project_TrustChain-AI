@@ -1,0 +1,3 @@
+{
+  "explanation": "The model refers the application because the approval probability (0.534) falls between the reject (0.35) and approve (0.65) thresholds and the calibrated confidence (0.407) is below the required 0.60 (c1, c5, c6). The debt‑to‑income ratio is high (0.5104) giving a negative contribution (based on c1, c8, c10, c5, c9), while the credit score of 723 adds a modest positive signal (c6). Employment stability is only moderate (27 months) and contributes negatively (c2, c11). All required data are present and there are no source conflicts."
+}

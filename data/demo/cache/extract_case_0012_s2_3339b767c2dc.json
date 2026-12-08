@@ -1,0 +1,19 @@
+{
+  "claims": [
+    {
+      "field": "credit_score",
+      "value": 833.0,
+      "quote": "Credit score: 833 (range 300-900)"
+    },
+    {
+      "field": "existing_defaults",
+      "value": 0.0,
+      "quote": "Accounts in default: 0"
+    },
+    {
+      "field": "monthly_debt_payments",
+      "value": 12700.0,
+      "quote": "Total monthly EMI obligations: Rs 12,700"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "trace_id": "tr_0036_4db4da68",
+  "case_id": "case_0036",
+  "created_at": "2026-12-08T19:47:44+05:30",
+  "policy_version": "v1",
+  "extractor": "regex",
+  "sources": [
+    {
+      "source_id": "s1",
+      "type": "application_form",
+      "timestamp": "2026-09-21",
+      "reliability": 0.8182,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s2",
+      "type": "credit_report",
+      "timestamp": "2026-09-21",
+      "reliability": 0.8,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s3",
+      "type": "bank_statement",
+      "timestamp": "2026-09-15",
+      "reliability": 0.8182,
+      "stale": false,
+      "extracted_by": "regex"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "field": "monthly_income",
+      "value": 121000.0,
+      "source_id": "s1",
+      "quote": "Monthly income  : 121000",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c2",
+      "field": "employment_months",
+      "value": 10.0,
+      "source_id": "s1",
+      "quote": "Tenure (months) : 10",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c3",
+      "field": "loan_amount",
+      "value": 1570000.0,
+      "source_id": "s1",
+      "quote": "Loan sought     : 15.7 lakh",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c4",
+      "field": "existing_defaults",
+      "value": 0.0,
+      "source_id": "s1",
+      "quote": "Past defaults   : None",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c5",
+      "field": "monthly_debt_payments",
+      "value": 21700.0,
+      "source_id": "s2",
+      "quote": "obligations amount to INR 21,700",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c6",
+      "field": "credit_score",
+      "value": 657.0,
+      "source_id": "s2",
+      "quote": "bureau score stands at 657",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c7",
+      "field": "existing_defaults",
+      "value": 0.0,
+      "source_id": "s2",
+      "quote": "Records show 0 defaulted",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c8",
+      "field": "monthly_income",
+      "value": 125410.0,
+      "source_id": "s3",
+      "quote": "Salary credit (Northway Logistics): Rs 1,25,410",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c9",
+      "field": "monthly_debt_payments",
+      "value": 22540.0,
+      "source_id": "s3",
+      "quote": "EMI debits: Rs 22,540",
+      "quote_verified": true
+    }
+  ],
+  "unverified_claim_ids": [],
+  "conflicts": [],
+  "missing": [],
+  "missing_documents": [
+    "employer_letter"
+  ],
+  "factors": [
+    {
+      "name": "debt_to_income",
+      "value": 0.1796,
+      "signal": 0.5511,
+      "weight": 3.0,
+      "contribution": 1.6533,
+      "based_on": [
+        "c1",
+        "c8",
+        "c5",
+        "c9"
+      ],
+      "note": ""
+    },
+    {
+      "name": "credit_score",
+      "value": 0.595,
+      "signal": -0.115,
+      "weight": 2.5,
+      "contribution": -0.2875,
+      "based_on": [
+        "c6"
+      ],
+      "note": ""
+    },
+    {
+      "name": "employment_stability",
+      "value": 0.0833,
+      "signal": -0.3095,
+      "weight": 1.0,
+      "contribution": -0.3095,
+      "based_on": [
+        "c2"
+      ],
+      "note": ""
+    },
+    {
+      "name": "verification_strength",
+      "value": 0.5,
+      "signal": 0.5,
+      "weight": 0.8,
+      "contribution": 0.4,
+      "based_on": [
+        "c1",
+        "c8",
+        "c5",
+        "c9",
+        "c4",
+        "c7"
+      ],
+      "note": "confirmed by 2+ sources: monthly_income, monthly_debt_payments, existing_defaults"
+    }
+  ],
+  "score": 1.4563,
+  "p_approve": 0.811,
+  "raw_confidence": 0.5051,
+  "calibrated_confidence": 0.5051,
+  "calibration": "identity (needs 10 outcomes with both right and wrong cases)",
+  "policy": {
+    "version": "v1",
+    "thresholds": {
+      "approve_at": 0.65,
+      "reject_at": 0.35,
+      "min_confidence": 0.6,
+      "conflict_gap_pct": 15.0,
+      "confidence_penalty_per_conflict": 0.15,
+      "stale_after_days": 120.0,
+      "stale_discount": 0.5
+    },
+    "weights": {
+      "debt_to_income": 3.0,
+      "credit_score": 2.5,
+      "employment_stability": 1.0,
+      "verification_strength": 0.8
+    },
+    "checks": [
+      {
+        "constraint": "approval score high enough to approve",
+        "rule": "p_approve >= 0.65",
+        "actual": 0.811,
+        "passed": true
+      },
+      {
+        "constraint": "approval score low enough to reject",
+        "rule": "p_approve <= 0.35",
+        "actual": 0.811,
+        "passed": false
+      },
+      {
+        "constraint": "confidence high enough to decide without a human",
+        "rule": "calibrated_confidence >= 0.60",
+        "actual": 0.5051,
+        "passed": false
+      }
+    ],
+    "applied": "refer: confidence is below the minimum for an automatic verdict"
+  },
+  "decision": "refer",
+  "explanation": "Referred to a human: the approval score is 0.81, but confidence 0.51 is below the 0.60 needed to decide automatically. Among the factors, debt_to_income helped most (+1.65) (c1, c8, c5, c9) and employment_stability counted most against (-0.31) (c2). No sources conflict. No required information is missing.",
+  "explanation_by": "template",
+  "outcome": {
+    "actual": "repaid",
+    "correct_decision": "approve",
+    "was_correct": null,
+    "recorded_at": "2026-12-08T19:47:44+05:30",
+    "reliability_updates": []
+  },
+  "attribution": null
+}

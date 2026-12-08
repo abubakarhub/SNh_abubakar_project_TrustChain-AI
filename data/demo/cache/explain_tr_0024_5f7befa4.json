@@ -1,0 +1,3 @@
+{
+  "explanation": "The application is referred because the approval probability (0.5343) falls between the approve (≥0.65) and reject (≤0.35) thresholds and the confidence (0.0549) is below the required 0.60 (c6). The debt‑to‑income ratio contributes negatively (−0.8265) based on income and debt claims (c1, c8, c10, c5, c9), while the credit score adds a modest positive signal (c6). Employment stability also drags the score down (−0.1071) from the tenure claims (c2, c11). No source conflicts or missing documents were identified."
+}

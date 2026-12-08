@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 68830.0,
+      "quote": "INR 68,830"
+    },
+    {
+      "field": "monthly_debt_payments",
+      "value": 23550.0,
+      "quote": "INR 23,550"
+    }
+  ]
+}

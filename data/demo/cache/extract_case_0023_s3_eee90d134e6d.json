@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 146980.0,
+      "quote": "Salary        146980"
+    },
+    {
+      "field": "monthly_debt_payments",
+      "value": 61740.0,
+      "quote": "EMI / loans   61740"
+    }
+  ]
+}

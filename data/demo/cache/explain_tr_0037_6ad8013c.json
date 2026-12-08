@@ -1,0 +1,3 @@
+{
+  "explanation": "The model recommends a refer decision because, although the approval probability (0.6881) exceeds the approve threshold, the calibrated confidence (0.2558) is below the required 0.60 (policy check). Key factors influencing the score are a debt‑to‑income ratio of 0.4362 (negative impact, based on c10, c7, c9), a credit score of 653 (negative impact, based on c5), strong employment stability of 10 years 9 months (positive impact, based on c3, c11), and moderate verification strength (positive, based on c7, c9, c3, c11, c4, c6). A conflict existed for monthly income between c1, c8, and c10, resolved in favor of the newest employer letter (c10). No required documents or additional information are missing."
+}

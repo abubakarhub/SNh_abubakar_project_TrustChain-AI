@@ -1,0 +1,3 @@
+{
+  "explanation": "The application is referred because the approval probability (0.6287) is below the approve threshold of 0.65 and the calibrated confidence (0.5575) does not meet the 0.60 minimum. The debt‑to‑income factor is high (0.6679) and drags the score down, based on monthly income claims (c2, c8, c10) and debt payment claims (c7, c9). Positive contributions come from a strong credit score of 781 (c5) and long employment tenure of over 8 years (c3, c11). No conflicts between sources or missing information were detected."
+}

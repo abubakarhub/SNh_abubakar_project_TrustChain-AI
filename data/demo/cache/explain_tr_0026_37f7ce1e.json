@@ -1,0 +1,3 @@
+{
+  "explanation": "The loan is rejected because the approval probability is only 0.2548, which satisfies the reject rule (p_approve ≤ 0.35). The debt‑to‑income factor is high (0.4546) and contributes negatively, based on monthly income claims c1, c8, c11 and debt claims c7, c9. The credit score is low at 524, giving a strong negative signal (c5). While employment stability is positive (0.8268) from employment length claims c2 and c10, it does not outweigh the negatives, and there are no conflicts or missing information."
+}

@@ -1,0 +1,24 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 54000.0,
+      "quote": "My take-home income is INR 54,000 per month."
+    },
+    {
+      "field": "loan_amount",
+      "value": 520000.0,
+      "quote": "INR 520,000"
+    },
+    {
+      "field": "employment_months",
+      "value": 15.0,
+      "quote": "I have been working at Pinecrest Schools for 1 year and 3 months."
+    },
+    {
+      "field": "existing_defaults",
+      "value": 1.0,
+      "quote": "Number of past defaults on any loan: 1."
+    }
+  ]
+}

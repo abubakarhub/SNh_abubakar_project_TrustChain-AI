@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 138160.0,
+      "quote": "Salary credit (Kestrel Software): Rs 1,38,160"
+    },
+    {
+      "field": "monthly_debt_payments",
+      "value": 87980.0,
+      "quote": "Total EMI debits: Rs 87,980"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 77400.0,
+      "quote": "Net monthly salary: Rs 77,400"
+    },
+    {
+      "field": "employment_months",
+      "value": 15.0,
+      "quote": "Length of service: 1 year 3 months"
+    }
+  ]
+}

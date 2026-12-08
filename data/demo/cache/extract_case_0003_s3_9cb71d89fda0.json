@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 38760.0,
+      "quote": "Salary credit (Summit Retail): Rs 38,760"
+    },
+    {
+      "field": "monthly_debt_payments",
+      "value": 16790.0,
+      "quote": "Total EMI debits: Rs 16,790"
+    }
+  ]
+}

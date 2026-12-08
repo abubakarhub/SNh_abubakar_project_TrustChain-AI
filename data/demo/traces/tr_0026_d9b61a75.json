@@ -1,0 +1,249 @@
+{
+  "trace_id": "tr_0026_d9b61a75",
+  "case_id": "case_0026",
+  "created_at": "2026-12-08T19:47:44+05:30",
+  "policy_version": "v1",
+  "extractor": "regex",
+  "sources": [
+    {
+      "source_id": "s1",
+      "type": "application_form",
+      "timestamp": "2026-10-20",
+      "reliability": 0.8,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s2",
+      "type": "credit_report",
+      "timestamp": "2026-10-20",
+      "reliability": 0.8,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s3",
+      "type": "bank_statement",
+      "timestamp": "2026-09-29",
+      "reliability": 0.8,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s4",
+      "type": "employer_letter",
+      "timestamp": "2026-10-27",
+      "reliability": 0.8,
+      "stale": false,
+      "extracted_by": "regex"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "field": "monthly_income",
+      "value": 47000.0,
+      "source_id": "s1",
+      "quote": "Monthly income  : 47000",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c2",
+      "field": "employment_months",
+      "value": 100.0,
+      "source_id": "s1",
+      "quote": "Tenure (months) : 100",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c3",
+      "field": "loan_amount",
+      "value": 190000.0,
+      "source_id": "s1",
+      "quote": "Loan sought     : 1.9 lakh",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c4",
+      "field": "existing_defaults",
+      "value": 3.0,
+      "source_id": "s1",
+      "quote": "Past defaults   : 3",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c5",
+      "field": "monthly_debt_payments",
+      "value": 21000.0,
+      "source_id": "s2",
+      "quote": "MONTHLY DEBT ..... Rs. 21,000",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c6",
+      "field": "credit_score",
+      "value": 524.0,
+      "source_id": "s2",
+      "quote": "SCORE ............ 524",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c7",
+      "field": "existing_defaults",
+      "value": 3.0,
+      "source_id": "s2",
+      "quote": "DEFAULTS ......... 3",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c8",
+      "field": "monthly_income",
+      "value": 45480.0,
+      "source_id": "s3",
+      "quote": "monthly salary credited: INR 45,480",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c9",
+      "field": "monthly_debt_payments",
+      "value": 20860.0,
+      "source_id": "s3",
+      "quote": "Loan repayments debited this month: INR 20,860",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c10",
+      "field": "monthly_income",
+      "value": 45400.0,
+      "source_id": "s4",
+      "quote": "monthly salary of INR 45,400",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c11",
+      "field": "employment_months",
+      "value": 98.0,
+      "source_id": "s4",
+      "quote": "been with us for 8 years and 2 months",
+      "quote_verified": true
+    }
+  ],
+  "unverified_claim_ids": [],
+  "conflicts": [],
+  "missing": [],
+  "missing_documents": [],
+  "factors": [
+    {
+      "name": "debt_to_income",
+      "value": 0.4554,
+      "signal": -0.1385,
+      "weight": 3.0,
+      "contribution": -0.4155,
+      "based_on": [
+        "c1",
+        "c8",
+        "c10",
+        "c5",
+        "c9"
+      ],
+      "note": ""
+    },
+    {
+      "name": "credit_score",
+      "value": 0.3733,
+      "signal": -0.78,
+      "weight": 2.5,
+      "contribution": -1.95,
+      "based_on": [
+        "c6"
+      ],
+      "note": ""
+    },
+    {
+      "name": "employment_stability",
+      "value": 0.825,
+      "signal": 0.75,
+      "weight": 1.0,
+      "contribution": 0.75,
+      "based_on": [
+        "c2",
+        "c11"
+      ],
+      "note": ""
+    },
+    {
+      "name": "verification_strength",
+      "value": 0.6667,
+      "signal": 0.6667,
+      "weight": 0.8,
+      "contribution": 0.5334,
+      "based_on": [
+        "c1",
+        "c8",
+        "c10",
+        "c5",
+        "c9",
+        "c2",
+        "c11",
+        "c4",
+        "c7"
+      ],
+      "note": "confirmed by 2+ sources: monthly_income, monthly_debt_payments, employment_months, existing_defaults"
+    }
+  ],
+  "score": -1.0821,
+  "p_approve": 0.2531,
+  "raw_confidence": 0.395,
+  "calibrated_confidence": 0.395,
+  "calibration": "identity (needs 10 outcomes with both right and wrong cases)",
+  "policy": {
+    "version": "v1",
+    "thresholds": {
+      "approve_at": 0.65,
+      "reject_at": 0.35,
+      "min_confidence": 0.6,
+      "conflict_gap_pct": 15.0,
+      "confidence_penalty_per_conflict": 0.15,
+      "stale_after_days": 120.0,
+      "stale_discount": 0.5
+    },
+    "weights": {
+      "debt_to_income": 3.0,
+      "credit_score": 2.5,
+      "employment_stability": 1.0,
+      "verification_strength": 0.8
+    },
+    "checks": [
+      {
+        "constraint": "approval score high enough to approve",
+        "rule": "p_approve >= 0.65",
+        "actual": 0.2531,
+        "passed": false
+      },
+      {
+        "constraint": "approval score low enough to reject",
+        "rule": "p_approve <= 0.35",
+        "actual": 0.2531,
+        "passed": true
+      },
+      {
+        "constraint": "confidence high enough to decide without a human",
+        "rule": "calibrated_confidence >= 0.60",
+        "actual": 0.395,
+        "passed": false
+      }
+    ],
+    "applied": "refer: confidence is below the minimum for an automatic verdict"
+  },
+  "decision": "refer",
+  "explanation": "Referred to a human: the approval score is 0.25, but confidence 0.40 is below the 0.60 needed to decide automatically. Among the factors, employment_stability helped most (+0.75) (c2, c11) and credit_score counted most against (-1.95) (c6). No sources conflict. No required information is missing.",
+  "explanation_by": "template",
+  "outcome": {
+    "actual": "repaid",
+    "correct_decision": "approve",
+    "was_correct": null,
+    "recorded_at": "2026-12-08T19:47:44+05:30",
+    "reliability_updates": []
+  },
+  "attribution": null
+}

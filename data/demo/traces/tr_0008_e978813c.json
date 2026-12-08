@@ -1,0 +1,236 @@
+{
+  "trace_id": "tr_0008_e978813c",
+  "case_id": "case_0008",
+  "created_at": "2026-12-08T19:47:54+05:30",
+  "policy_version": "v1",
+  "extractor": "regex",
+  "sources": [
+    {
+      "source_id": "s1",
+      "type": "application_form",
+      "timestamp": "2026-11-06",
+      "reliability": 0.875,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s3",
+      "type": "bank_statement",
+      "timestamp": "2026-10-27",
+      "reliability": 0.875,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s4",
+      "type": "employer_letter",
+      "timestamp": "2026-11-11",
+      "reliability": 0.56,
+      "stale": false,
+      "extracted_by": "regex"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "field": "monthly_income",
+      "value": 150000.0,
+      "source_id": "s1",
+      "quote": "take-home income is INR 150,000",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c2",
+      "field": "employment_months",
+      "value": 48.0,
+      "source_id": "s1",
+      "quote": "working at Northway Logistics for 4 years",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c3",
+      "field": "loan_amount",
+      "value": 1270000.0,
+      "source_id": "s1",
+      "quote": "loan of INR 1,270,000",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c4",
+      "field": "existing_defaults",
+      "value": 1.0,
+      "source_id": "s1",
+      "quote": "past defaults on any loan: 1",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c5",
+      "field": "monthly_income",
+      "value": 148470.0,
+      "source_id": "s3",
+      "quote": "monthly salary credited: INR 148,470",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c6",
+      "field": "monthly_debt_payments",
+      "value": 65880.0,
+      "source_id": "s3",
+      "quote": "Loan repayments debited this month: INR 65,880",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c7",
+      "field": "monthly_income",
+      "value": 148000.0,
+      "source_id": "s4",
+      "quote": "monthly salary: Rs 1,48,000",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c8",
+      "field": "employment_months",
+      "value": 47.0,
+      "source_id": "s4",
+      "quote": "Length of service: 3 years 11 months",
+      "quote_verified": true
+    }
+  ],
+  "unverified_claim_ids": [],
+  "conflicts": [],
+  "missing": [
+    "credit_score"
+  ],
+  "missing_documents": [
+    "credit_report"
+  ],
+  "factors": [
+    {
+      "name": "debt_to_income",
+      "value": 0.4423,
+      "signal": -0.1058,
+      "weight": 3.0,
+      "contribution": -0.3174,
+      "based_on": [
+        "c1",
+        "c5",
+        "c7",
+        "c6"
+      ],
+      "note": ""
+    },
+    {
+      "name": "credit_score",
+      "value": null,
+      "signal": 0.0,
+      "weight": 2.5,
+      "contribution": 0.0,
+      "based_on": [],
+      "note": "not computed: credit_score missing"
+    },
+    {
+      "name": "employment_stability",
+      "value": 0.3967,
+      "signal": 0.1382,
+      "weight": 1.0,
+      "contribution": 0.1382,
+      "based_on": [
+        "c2",
+        "c8"
+      ],
+      "note": ""
+    },
+    {
+      "name": "verification_strength",
+      "value": 0.3333,
+      "signal": 0.3333,
+      "weight": 0.8,
+      "contribution": 0.2666,
+      "based_on": [
+        "c1",
+        "c5",
+        "c7",
+        "c2",
+        "c8"
+      ],
+      "note": "confirmed by 2+ sources: monthly_income, employment_months"
+    }
+  ],
+  "score": 0.0874,
+  "p_approve": 0.5218,
+  "raw_confidence": 0.028,
+  "calibrated_confidence": 0.3625,
+  "calibration": "platt(a=6.055, b=-0.734, fitted on 22 outcomes)",
+  "policy": {
+    "version": "v1",
+    "thresholds": {
+      "approve_at": 0.65,
+      "reject_at": 0.35,
+      "min_confidence": 0.6,
+      "conflict_gap_pct": 15.0,
+      "confidence_penalty_per_conflict": 0.15,
+      "stale_after_days": 120.0,
+      "stale_discount": 0.5
+    },
+    "weights": {
+      "debt_to_income": 3.0,
+      "credit_score": 2.5,
+      "employment_stability": 1.0,
+      "verification_strength": 0.8
+    },
+    "checks": [
+      {
+        "constraint": "approval score high enough to approve",
+        "rule": "p_approve >= 0.65",
+        "actual": 0.5218,
+        "passed": false
+      },
+      {
+        "constraint": "approval score low enough to reject",
+        "rule": "p_approve <= 0.35",
+        "actual": 0.5218,
+        "passed": false
+      },
+      {
+        "constraint": "confidence high enough to decide without a human",
+        "rule": "calibrated_confidence >= 0.60",
+        "actual": 0.3625,
+        "passed": false
+      }
+    ],
+    "applied": "refer: the approval score is between the reject and approve cut-offs and confidence is below the minimum for an automatic verdict"
+  },
+  "decision": "refer",
+  "explanation": "Referred to a human: the approval score 0.52 is between the reject and approve cut-offs. Among the factors, verification_strength helped most (+0.27) (c1, c5, c7, c2, c8) and debt_to_income counted most against (-0.32) (c1, c5, c7, c6). No sources conflict. Missing information: credit_score.",
+  "explanation_by": "template",
+  "outcome": {
+    "actual": "defaulted",
+    "correct_decision": "reject",
+    "was_correct": null,
+    "recorded_at": "2026-12-08T19:47:54+05:30",
+    "reliability_updates": [
+      {
+        "rule": "agreement",
+        "claim_id": "c1",
+        "source_type": "application_form",
+        "helped": true,
+        "reason": "monthly_income 150,000 is 1% from the 2 other documents (148,235), which agree with each other: agrees"
+      },
+      {
+        "rule": "agreement",
+        "claim_id": "c5",
+        "source_type": "bank_statement",
+        "helped": true,
+        "reason": "monthly_income 148,470 is 0% from the 2 other documents (149,000), which agree with each other: agrees"
+      },
+      {
+        "rule": "agreement",
+        "claim_id": "c7",
+        "source_type": "employer_letter",
+        "helped": true,
+        "reason": "monthly_income 148,000 is 1% from the 2 other documents (149,235), which agree with each other: agrees"
+      }
+    ]
+  },
+  "attribution": null
+}

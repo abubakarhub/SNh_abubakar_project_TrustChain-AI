@@ -1,0 +1,264 @@
+{
+  "trace_id": "tr_0020_67831c1b",
+  "case_id": "case_0020",
+  "created_at": "2026-12-08T19:47:44+05:30",
+  "policy_version": "v1",
+  "extractor": "regex",
+  "sources": [
+    {
+      "source_id": "s1",
+      "type": "application_form",
+      "timestamp": "2026-11-15",
+      "reliability": 0.8182,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s2",
+      "type": "credit_report",
+      "timestamp": "2026-11-17",
+      "reliability": 0.8,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s3",
+      "type": "bank_statement",
+      "timestamp": "2026-10-20",
+      "reliability": 0.8182,
+      "stale": false,
+      "extracted_by": "regex"
+    },
+    {
+      "source_id": "s4",
+      "type": "employer_letter",
+      "timestamp": "2026-11-21",
+      "reliability": 0.8182,
+      "stale": false,
+      "extracted_by": "regex"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "field": "monthly_income",
+      "value": 111000.0,
+      "source_id": "s1",
+      "quote": "take-home income is INR 111,000",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c2",
+      "field": "employment_months",
+      "value": 121.0,
+      "source_id": "s1",
+      "quote": "working at Pinecrest Schools for 10 years and 1 month",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c3",
+      "field": "loan_amount",
+      "value": 1740000.0,
+      "source_id": "s1",
+      "quote": "loan of INR 1,740,000",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c4",
+      "field": "existing_defaults",
+      "value": 0.0,
+      "source_id": "s1",
+      "quote": "past defaults on any loan: 0",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c5",
+      "field": "monthly_debt_payments",
+      "value": 51800.0,
+      "source_id": "s2",
+      "quote": "obligations amount to INR 51,800",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c6",
+      "field": "credit_score",
+      "value": 768.0,
+      "source_id": "s2",
+      "quote": "bureau score stands at 768",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c7",
+      "field": "existing_defaults",
+      "value": 0.0,
+      "source_id": "s2",
+      "quote": "Records show 0 defaulted",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c8",
+      "field": "monthly_income",
+      "value": 105590.0,
+      "source_id": "s3",
+      "quote": "CREDITS  Salary        105590",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c9",
+      "field": "monthly_debt_payments",
+      "value": 53670.0,
+      "source_id": "s3",
+      "quote": "EMI / loans   53670",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c10",
+      "field": "monthly_income",
+      "value": 150500.0,
+      "source_id": "s4",
+      "quote": "monthly salary: Rs 1,50,500",
+      "quote_verified": true
+    },
+    {
+      "claim_id": "c11",
+      "field": "employment_months",
+      "value": 119.0,
+      "source_id": "s4",
+      "quote": "Length of service: 9 years 11 months",
+      "quote_verified": true
+    }
+  ],
+  "unverified_claim_ids": [],
+  "conflicts": [
+    {
+      "field": "monthly_income",
+      "claim_ids": [
+        "c1",
+        "c8",
+        "c10"
+      ],
+      "gap_pct": 29.8,
+      "trusted_claim_id": "c10",
+      "resolution": "trusted c10 employer_letter 0.82: reliability tied, so the newest document (2026-11-21) wins (others: c1 application_form 0.82; c8 bank_statement 0.82)"
+    }
+  ],
+  "missing": [],
+  "missing_documents": [],
+  "factors": [
+    {
+      "name": "debt_to_income",
+      "value": 0.3505,
+      "signal": 0.1238,
+      "weight": 3.0,
+      "contribution": 0.3714,
+      "based_on": [
+        "c10",
+        "c5",
+        "c9"
+      ],
+      "note": ""
+    },
+    {
+      "name": "credit_score",
+      "value": 0.78,
+      "signal": 0.44,
+      "weight": 2.5,
+      "contribution": 1.1,
+      "based_on": [
+        "c6"
+      ],
+      "note": ""
+    },
+    {
+      "name": "employment_stability",
+      "value": 1.0,
+      "signal": 1.0,
+      "weight": 1.0,
+      "contribution": 1.0,
+      "based_on": [
+        "c2",
+        "c11"
+      ],
+      "note": ""
+    },
+    {
+      "name": "verification_strength",
+      "value": 0.5,
+      "signal": 0.5,
+      "weight": 0.8,
+      "contribution": 0.4,
+      "based_on": [
+        "c5",
+        "c9",
+        "c2",
+        "c11",
+        "c4",
+        "c7"
+      ],
+      "note": "confirmed by 2+ sources: monthly_debt_payments, employment_months, existing_defaults"
+    }
+  ],
+  "score": 2.8714,
+  "p_approve": 0.9464,
+  "raw_confidence": 0.6175,
+  "calibrated_confidence": 0.6175,
+  "calibration": "identity (needs 10 outcomes with both right and wrong cases)",
+  "policy": {
+    "version": "v1",
+    "thresholds": {
+      "approve_at": 0.65,
+      "reject_at": 0.35,
+      "min_confidence": 0.6,
+      "conflict_gap_pct": 15.0,
+      "confidence_penalty_per_conflict": 0.15,
+      "stale_after_days": 120.0,
+      "stale_discount": 0.5
+    },
+    "weights": {
+      "debt_to_income": 3.0,
+      "credit_score": 2.5,
+      "employment_stability": 1.0,
+      "verification_strength": 0.8
+    },
+    "checks": [
+      {
+        "constraint": "approval score high enough to approve",
+        "rule": "p_approve >= 0.65",
+        "actual": 0.9464,
+        "passed": true
+      },
+      {
+        "constraint": "approval score low enough to reject",
+        "rule": "p_approve <= 0.35",
+        "actual": 0.9464,
+        "passed": false
+      },
+      {
+        "constraint": "confidence high enough to decide without a human",
+        "rule": "calibrated_confidence >= 0.60",
+        "actual": 0.6175,
+        "passed": true
+      }
+    ],
+    "applied": "approve: the approval score cleared the approve cut-off and confidence cleared the minimum"
+  },
+  "decision": "approve",
+  "explanation": "Approved: the approval score is 0.95 and confidence is 0.62. Among the factors, credit_score helped most (+1.10) (c6). Sources conflict: monthly_income differs by 30% across c1, c8, c10, and c10 was trusted. No required information is missing.",
+  "explanation_by": "template",
+  "outcome": {
+    "actual": "repaid",
+    "correct_decision": "approve",
+    "was_correct": true,
+    "recorded_at": "2026-12-08T19:47:44+05:30",
+    "reliability_updates": [
+      {
+        "rule": "agreement",
+        "claim_id": "c10",
+        "source_type": "employer_letter",
+        "helped": false,
+        "reason": "monthly_income 150,500 is 28% from the 2 other documents (108,295), which agree with each other: contradicts them"
+      }
+    ]
+  },
+  "attribution": null
+}

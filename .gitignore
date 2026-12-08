@@ -10,9 +10,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# web interface: installed packages and the build output
+# web interface: installed packages
 web/node_modules/
-web/dist/
+# web/dist/ is committed so hosts without a Node build step (Vercel) can serve the interface
 
 # generated at runtime (rebuild with the commands in the README)
 data/trustchain.db

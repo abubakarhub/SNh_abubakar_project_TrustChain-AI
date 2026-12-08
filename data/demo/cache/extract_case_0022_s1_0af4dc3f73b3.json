@@ -1,0 +1,24 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 54000.0,
+      "quote": "Declared monthly income: Rs 54,000"
+    },
+    {
+      "field": "employment_months",
+      "value": 161.0,
+      "quote": "Time with current employer: 13 years 5 months"
+    },
+    {
+      "field": "loan_amount",
+      "value": 290000.0,
+      "quote": "Requested loan amount: Rs 2,90,000"
+    },
+    {
+      "field": "existing_defaults",
+      "value": 0.0,
+      "quote": "Previous loan defaults declared: 0"
+    }
+  ]
+}

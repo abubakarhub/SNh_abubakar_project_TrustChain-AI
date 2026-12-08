@@ -1,0 +1,3 @@
+{
+  "explanation": "The model recommends a \"refer\" decision because the approval probability (0.918) is high but the calibrated confidence (0.566) is below the 0.60 minimum for an automatic verdict. Key positive factors are a solid debt‑to‑income ratio (0.3424) based on monthly income (c2) and debt payments (c7, c9), a good credit score (0.6933) from c5, and full employment stability (value 1.0) confirmed by c3 and c10. Verification strength is moderate (0.6667) with multiple sources confirming income, debt, employment and defaults (c2, c8, c7, c9, c3, c10, c4, c6). A conflict exists for monthly income where c2, c8, and c11 differ, and the system trusted c2 from the application form as the most recent reliable source."
+}

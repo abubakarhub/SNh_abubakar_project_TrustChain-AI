@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 213400.0,
+      "quote": "monthly salary of INR 213,400"
+    },
+    {
+      "field": "employment_months",
+      "value": 118.0,
+      "quote": "9 years and 10 months"
+    }
+  ]
+}

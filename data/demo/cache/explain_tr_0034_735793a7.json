@@ -1,0 +1,3 @@
+{
+  "explanation": "The loan is rejected because the approval probability is only 0.1537, which is below the reject threshold of 0.35 (policy check). Key factors driving the rejection are a high debt‑to‑income ratio (≈0.575) based on income and debt claims (c1, c8, c10, c7, c9), a low credit score (c5), and limited employment stability (c2, c11). No conflicts or missing information were identified in the provided sources."
+}

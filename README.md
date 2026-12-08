@@ -115,6 +115,8 @@ docker run -p 8000:8000 trustchain-ai              # open http://localhost:8000
 
 Any host that builds from a Dockerfile can run it. The server listens on the port given in the `PORT` environment variable, or 8000 if there is none. `/api/health` answers `{"status": "ok"}` for health checks.
 
+**On Vercel** (no Docker): import the repository and choose the FastAPI app at the root (`app.py`). Vercel's disk is read-only apart from `/tmp`, so on Vercel the app writes its database, traces and cache to `/tmp/trustchain` (or to `TRUSTCHAIN_STATE_DIR` on any host) and, on a cold start, copies in the ready-made state in `data/demo/`: the regex experiment of `results/metrics.json` plus the cached LLM answers. The built interface in `web/dist/` is committed for the same reason; rebuild it (`cd web && npm run build`) after changing `web/src/`. Each Vercel instance keeps its own copy of the state, and a cold start returns it to the demo state.
+
 Things to know before sharing a public link:
 
 - **State lives inside the container.** The SQLite file is not on a persistent disk, so a restart or redeploy returns the app to the state built into the image.

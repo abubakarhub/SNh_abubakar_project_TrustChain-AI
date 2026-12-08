@@ -1,0 +1,3 @@
+{
+  "explanation": "The model recommends approval because the approval probability is 0.9212, well above the 0.65 threshold (c5, c2, c1). The debt‑to‑income ratio is low at 0.2899, driven by monthly income around 125k (c1, c8, c10) and monthly debt payments around 36k (c7, c9). Credit score of 688 contributes positively (c5), and employment stability is strong with over 130 months of service (c2, c11). No conflicts or missing information were identified."
+}

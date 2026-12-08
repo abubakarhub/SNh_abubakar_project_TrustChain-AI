@@ -1,0 +1,3 @@
+{
+  "explanation": "The decision is to approve the loan because the approval probability (0.8824) exceeds the 0.65 threshold and the calibrated confidence (0.8998) meets the 0.60 minimum. Key positive signals are a low debt‑to‑income ratio (0.3151) based on monthly income (c2) and debt payments (c7, c9), a solid credit score of 728 (c5), and stable employment of over 4 years (c3, c11). The only conflict was the differing monthly income values, which was resolved by trusting the application‑form figure (c2) as the newest reliable source. No required information is missing."
+}

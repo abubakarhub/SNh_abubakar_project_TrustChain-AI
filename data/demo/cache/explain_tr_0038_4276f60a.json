@@ -1,0 +1,3 @@
+{
+  "explanation": "The model decides to approve the loan (decision: approve). Main factors supporting approval are a low debt‑to‑income ratio (based on c1, c8, c11, c7, c9), a credit score of 686 (c5), and long employment tenure of 155 months (c3, c10). Verification strength is solid, confirmed by multiple sources (c1, c8, c11, c7, c9, c3, c10, c4, c6). The only missing piece is the exact loan amount, which is unverified (c2)."
+}

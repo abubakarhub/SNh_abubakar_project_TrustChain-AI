@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -31,6 +32,21 @@ from trustchain.schemas import CaseFile, DecisionTrace
 from trustchain.simulator import load_case_files, load_ground_truth
 from trustchain.store import Store
 from trustchain.trace import clear_trace_files
+
+def _seed_state() -> None:
+    """On a read-only host, start from the committed demo state so the app opens with every case decided."""
+    target = config.STATE_DIR
+    if target is None or config.DB_PATH.exists():
+        return
+    target.mkdir(parents=True, exist_ok=True)
+    if config.DEMO_STATE_DIR.exists():
+        shutil.copytree(config.DEMO_STATE_DIR, target, dirs_exist_ok=True)
+    saved_metrics = config.RESULTS_DIR / "metrics.json"
+    if saved_metrics.exists() and not config.METRICS_PATH.exists():
+        shutil.copyfile(saved_metrics, config.METRICS_PATH)
+
+
+_seed_state()
 
 app = FastAPI(title="TrustChain AI", version=config.POLICY_VERSION, docs_url="/api/docs", openapi_url="/api/openapi.json")
 

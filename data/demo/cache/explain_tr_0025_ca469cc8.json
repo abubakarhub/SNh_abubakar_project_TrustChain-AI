@@ -1,0 +1,3 @@
+{
+  "explanation": "The model refers the application because the approval probability (0.4775) falls between the reject (0.35) and approve (0.65) thresholds and the calibrated confidence (0.3666) is below the required 0.60. Negative drivers are the debt‑to‑income ratio (0.492) based on monthly_income c1 and monthly_debt_payments c7, and a credit score of 616 (c5), which together lower the score. Positive drivers are strong employment stability (c2, c11) and verification strength confirmed by multiple sources (c1, c10, c2, c11, c4, c6). Conflicts were resolved by trusting the application_form income claim c1 over the bank_statement (c8) and employer_letter (c10), and trusting the credit_report debt claim c7 over the bank_statement (c9)."
+}

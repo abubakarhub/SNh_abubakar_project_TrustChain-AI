@@ -1,0 +1,3 @@
+{
+  "explanation": "The model recommends approval because the approval probability is 0.978, well above the 0.65 threshold (c5). A high credit score of 833 and long employment tenure of 117 months reinforce the decision (c5, c2, c11). The debt‑to‑income ratio is low at 0.35, adding a positive contribution (c1, c7, c8, c9, c10). No conflicts or missing information were detected."
+}

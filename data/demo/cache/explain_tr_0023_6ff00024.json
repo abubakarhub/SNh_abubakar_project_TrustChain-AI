@@ -1,0 +1,3 @@
+{
+  "explanation": "Decision: refer because confidence is below the minimum for an automatic verdict. The model produced a p_approve of 0.6782, which meets the approve threshold, but the calibrated confidence of 0.5548 falls short of the required 0.60. Key factors were a debt‑to‑income ratio of 0.4333 that reduced the score (based on c1, c7, c9), a credit score of 640 that also lowered the score (c5), while long employment tenure (c2, c11) and strong verification across multiple sources (c1, c8, c7, c9, c2, c11, c4, c6) added positive weight. A conflict in monthly income values (c1, c8, c10) was resolved by trusting the application form claim c1 as the newest reliable source."
+}

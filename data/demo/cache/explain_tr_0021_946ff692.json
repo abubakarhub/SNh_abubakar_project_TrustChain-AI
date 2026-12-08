@@ -1,0 +1,3 @@
+{
+  "explanation": "The decision is to refer the application (decision: refer). The main factors are a negative debt‑to‑income contribution (based on c1 and c6) offset by positive employment stability (c3, c8) and moderate verification strength (c1, c5, c3, c8). A conflict exists among monthly income claims (c1, c5, c7) which was resolved in favor of the application form claim c1. The credit score is missing (no credit_report), so the confidence is below the automatic threshold."
+}

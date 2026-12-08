@@ -1,0 +1,3 @@
+{
+  "explanation": "The application was referred because the approval probability (0.3926) sits between the reject and approve cut‑offs and the confidence (0.1631) is below the required 0.60. The debt‑to‑income factor (0.4525) contributed negatively (‑0.3942) based on monthly income from the application (c2), bank statement (c8), employer letter (c10) and debt payments from the credit report (c7) and bank statement (c9). The credit score of 576 also lowered the score (‑1.3) (c5). Employment stability was high (0.8071) with 8‑year tenure from the application (c3) and employer letter (c11), and verification strength was moderate, but overall the weighted contributions produced a negative overall score, leading to a referral."
+}

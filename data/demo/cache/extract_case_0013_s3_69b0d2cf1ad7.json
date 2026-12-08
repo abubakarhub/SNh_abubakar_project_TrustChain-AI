@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 101140.0,
+      "quote": "Salary credit (Lumen Textiles): Rs 1,01,140"
+    },
+    {
+      "field": "monthly_debt_payments",
+      "value": 17230.0,
+      "quote": "Total EMI debits: Rs 17,230"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "explanation": "The model recommends approval (decision approve). The high approval probability (p_approve 0.9871) is driven by a low debt‑to‑income ratio (0.1222) using monthly income from the employer letter (c8) and monthly debt (c7), a strong credit score of 793 (c5), and solid employment stability (c2, c9). A conflict existed on monthly income between the application form (c1) and employer letter (c8), resolved in favor of the newer employer letter (c8). The only missing piece is a bank statement document."
+}

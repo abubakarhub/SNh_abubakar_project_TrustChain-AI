@@ -1,0 +1,3 @@
+{
+  "explanation": "The system decided to refer the application because the approval probability is low (p_approve 0.2531) and confidence (0.395) is below the 0.60 threshold. Negative factors include a high debt‑to‑income ratio (0.4554) based on monthly income claims (c1, c8, c11) and debt payments (c7, c9), and a low credit score (c5). Employment stability is relatively strong (c2, c10) and verification strength is moderate, but these positives do not outweigh the negatives. No conflicts were found and no required information is missing."
+}

@@ -1,0 +1,24 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 125000.0,
+      "quote": "125000"
+    },
+    {
+      "field": "employment_months",
+      "value": 135.0,
+      "quote": "135"
+    },
+    {
+      "field": "loan_amount",
+      "value": 700000.0,
+      "quote": "7 lakh"
+    },
+    {
+      "field": "existing_defaults",
+      "value": 0.0,
+      "quote": "None"
+    }
+  ]
+}

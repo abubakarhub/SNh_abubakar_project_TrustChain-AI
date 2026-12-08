@@ -1,0 +1,3 @@
+{
+  "explanation": "The decision is to approve the loan. The approval is driven by a low debt‑to‑income ratio (0.1848) based on the reported monthly income (c1) and monthly debt payments (c7, c9), a high credit score of 771 (c5), and over 100 months of employment (c3, c10). A conflict existed among three income figures (c1, c8, c11), but the policy chose the application form value (c1) as the trusted source. All confidence checks passed with a calibrated confidence of 0.9368, so no additional information is missing."
+}

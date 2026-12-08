@@ -4,6 +4,7 @@ Nothing here is a result. These are the documented inputs of policy v1.
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 AUTHOR = "Abubakar Siddiqui"
@@ -13,11 +14,18 @@ DATA_NOTICE = "All applicant data is simulated."
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 CASES_DIR = DATA_DIR / "cases"
-CACHE_DIR = DATA_DIR / "cache"
-TRACES_DIR = DATA_DIR / "traces"
 RESULTS_DIR = ROOT / "results"
-DB_PATH = DATA_DIR / "trustchain.db"
-METRICS_PATH = RESULTS_DIR / "metrics.json"
+DEMO_STATE_DIR = DATA_DIR / "demo"  # a ready-made learned state, copied in on hosts with a read-only disk
+
+# Where the app writes (database, traces, LLM cache, experiment results). Locally that is data/ and
+# results/. On a host whose project folder is read-only (Vercel), set TRUSTCHAIN_STATE_DIR, or let it
+# default to /tmp/trustchain there; trustchain/api.py then seeds it from DEMO_STATE_DIR.
+_state = os.getenv("TRUSTCHAIN_STATE_DIR", "").strip() or ("/tmp/trustchain" if os.getenv("VERCEL") else "")
+STATE_DIR = Path(_state) if _state else None
+CACHE_DIR = (STATE_DIR or DATA_DIR) / "cache"
+TRACES_DIR = (STATE_DIR or DATA_DIR) / "traces"
+DB_PATH = (STATE_DIR or DATA_DIR) / "trustchain.db"
+METRICS_PATH = (STATE_DIR or RESULTS_DIR) / "metrics.json"
 README_PATH = ROOT / "README.md"
 WEB_DIST = ROOT / "web" / "dist"  # the built web interface, served by trustchain/api.py
 

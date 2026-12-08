@@ -1,0 +1,3 @@
+{
+  "explanation": "The model approves the loan (decision: approve) because the debt‑to‑income ratio (c1, c7, c9) and employment stability (c2, c11) give strong positive signals, and verification strength across multiple sources (c1, c8, c7, c9, c2, c11, c4, c6) adds confidence, while the credit score (c5) is a modest negative factor. A conflict on monthly income was resolved by trusting the application form claim (c1) as the newest reliable source. No required information is missing, and the confidence level meets the policy minimum."
+}

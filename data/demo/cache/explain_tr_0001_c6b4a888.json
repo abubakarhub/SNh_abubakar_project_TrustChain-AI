@@ -1,0 +1,3 @@
+{
+  "explanation": "The decision is to refer the application. The debt‑to‑income factor (based on c3, c5, c4) is high and drives a strong negative contribution, while the credit score of 712 (c1) and 11‑year employment stability (c7) provide modest positive signals, and verification strength from multiple debt sources (c3, c5) adds a small positive. A conflict exists for monthly_income between c4 and c6, and the system trusted c4 (bank statement) over c6 (employer letter) due to higher source reliability. Required information such as loan_amount and the application_form is missing, and the calibrated confidence is low (0.0572), so the case is referred."
+}

@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 83250.0,
+      "quote": "Salary credit (Harbour Engineering): Rs 83,250"
+    },
+    {
+      "field": "monthly_debt_payments",
+      "value": 14710.0,
+      "quote": "Total EMI debits: Rs 14,710"
+    }
+  ]
+}

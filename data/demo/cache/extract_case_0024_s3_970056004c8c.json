@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "field": "monthly_income",
+      "value": 37640.0,
+      "quote": "Salary credit (Pinecrest Schools): Rs 37,640"
+    },
+    {
+      "field": "monthly_debt_payments",
+      "value": 19760.0,
+      "quote": "Total EMI debits: Rs 19,760"
+    }
+  ]
+}

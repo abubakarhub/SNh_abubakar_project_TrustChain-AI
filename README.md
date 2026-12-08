@@ -4,6 +4,8 @@
 
 SNH'26 hackathon, AI track, problem statement SNH-AI-05 (TrustChain AI: Self-Auditing AI Decision Engine).
 
+**Live demo:** https://s-nh-abubakar-project-trust-chain-a.vercel.app/ (hosted on Vercel; it starts from the committed demo state and returns to it on a restart)
+
 TrustChain AI is a decision engine whose product is an audit trail, not just a verdict. It reviews loan applications on **simulated** applicant files. For every case it returns approve, reject or refer-to-a-human, together with the evidence it used, where each piece came from, where sources disagree, what is missing, how confident it is, and a machine-readable decision trace. When the real outcome arrives it updates how much it trusts each source type, recalibrates its confidence, and explains its wrong decisions. Every trust update is itself written into the trace, so the learning step is audited like the decision.
 
 In the committed run it finds the planted unreliable document on its own: the employer letter, which inflates income in about 40% of cases, drops from 0.80 to 0.57 reliability while the honest sources rise to 0.89, and after feedback every held-out income conflict is resolved in favour of a true value (5/5, up from 1/5).

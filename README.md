@@ -200,6 +200,29 @@ python -m trustchain.evaluate --sensitivity 200     # the same experiment on 200
 python -m trustchain.evaluate --outcome-rule        # add the older outcome rule, for comparison
 ```
 
+### The same experiment with the LLM extractor
+
+The table above uses the regex extractor. The experiment was also run once with the LLM extractor against a live API (`openai/gpt-oss-120b` served by Groq, run on 2026-12-08; same 40 cases, seed 7 and split). The full output is in `results/metrics_llm.json`. These numbers were copied from that file by hand, so unlike the table above they are not refreshed automatically.
+
+| Metric | Before feedback | After feedback |
+| --- | --- | --- |
+| Decided automatically (approve or reject) | 2 of 15 | 8 of 15 |
+| Accuracy on decided cases | 1.000 (2/2) | 0.750 (6/8) |
+| Refer rate | 0.867 | 0.467 |
+| Brier score of confidence (lower is better) | 0.407 | 0.234 |
+| Share of cases where the score leaned the right way | 0.733 | 0.800 |
+| Income conflicts where the trusted claim was the true one | 1/5 | 5/5 |
+| Reliability: employer_letter | 0.800 | 0.571 |
+| Reliability: application_form, bank_statement | 0.800 | 0.889 |
+
+What the LLM run shows:
+
+- **The LLM read the documents as accurately as the regex extractor.** Of 411 claims, 409 had exactly the value the regex extractor reads. The learned reliabilities and every "after feedback" decision match the regex run; confidence values differ slightly, because the calibration was fitted on slightly different evidence.
+- **The quote check caught the LLM's mistakes.** The other 2 claims (both `loan_amount`) had the right number but a paraphrased quote, so they were marked unverified and not used.
+- **The fallbacks worked.** 143 of the 149 documents were read by the LLM. For the other 6 the API call failed and the regex extractor took over, as designed; the trace says so for each one. 37 of the 40 final explanations were written by the LLM, and 3 fell back to the template.
+- **The one changed decision follows from that.** Before feedback, 2 held-out cases were decided instead of 3. In case_0035 the unverified loan amount counted as missing information, which lowered confidence from 0.63 to 0.52, below the 0.60 needed, so the case was referred to a human instead of rejected. Refusing to use an unverified claim, and becoming less sure because of it, is the intended behaviour.
+- **This is not a test of real-world reading.** The documents come from the simulator's templates, which the regex extractor was written for. The LLM's advantage on messy real documents is not measured here.
+
 ## Limitations
 
 - **Simulated data.** Cases, documents and outcomes come from `trustchain/simulator.py`. The outcome is sampled from a simple logistic function of debt-to-income, credit score and employment months. Nothing here says anything about real lending.
@@ -209,7 +232,7 @@ python -m trustchain.evaluate --outcome-rule        # add the older outcome rule
 - **Trust is per source type, not per document.** One honest employer letter pays for the sins of the inflated ones, and vice versa.
 - **The setup favours the unreliable source before feedback, on purpose.** In the simulator the employer letter is usually the newest document, and ties in reliability go to the newest document, so the untrained system often trusts an inflated letter.
 - **The regex extractor is written for the simulator's document templates.** It reads back every value in every generated document (there is a test for this), but it would not survive real documents. That is the LLM extractor's job.
-- **The LLM path has not been run against a live API for the reported results.** It is covered by tests with a stubbed API (valid answer, retry, fallback, cache, invented quotes). All reported numbers use the regex extractor.
+- **The LLM path was run once, not repeatedly.** The main results table uses the regex extractor. The LLM run above is a single run with one model; the automated tests cover the LLM path with a stubbed API (valid answer, retry, fallback, cache, invented quotes).
 - **The quote check proves the quote exists, not that the value matches it.** An LLM could copy a real sentence and still report a wrong number.
 - **Two extracted fields are audited but not scored.** `loan_amount` and `existing_defaults` count for coverage and verification, and are not factors in policy v1.
 - **Calibration is fitted on 25 points.** One change was made after the first run of the experiment: the calibration fit first used scikit-learn's default penalty, which flattened the fitted curve so that almost every case got the same confidence. It now uses an effectively unpenalised fit, which is what Platt scaling is. Policy weights and thresholds were not changed after seeing results.
@@ -218,7 +241,7 @@ python -m trustchain.evaluate --outcome-rule        # add the older outcome rule
 ## Disclosures
 
 - **Data:** fully simulated by this repository. No real applicant data, no external dataset.
-- **LLM provider and model:** none for the reported results (regex extractor). The code can call any OpenAI-compatible chat API through the `openai` Python client; if you run with `EXTRACTOR=llm`, the provider and model are whatever `LLM_BASE_URL` and `LLM_MODEL` in `.env` say, and should be named here.
+- **LLM provider and model:** none for the main results table (regex extractor). The LLM run in "The same experiment with the LLM extractor" used `openai/gpt-oss-120b` served by Groq, through its OpenAI-compatible API. The code can call any OpenAI-compatible chat API through the `openai` Python client; the provider and model are whatever `LLM_BASE_URL` and `LLM_MODEL` in `.env` say. No API key is included in this repository; copy `.env.example` to `.env` and add your own.
 - **Python libraries:** pydantic, python-dotenv, openai, networkx, scikit-learn, fastapi, uvicorn; pytest and httpx for the tests (exact versions in `requirements.txt` and `requirements-dev.txt`). SQLite through the Python standard library.
 - **Web libraries:** React, Motion, Vite, TypeScript (exact versions in `web/package-lock.json`).
 - **Fonts:** IBM Plex Sans and IBM Plex Mono, bundled with the app from the Fontsource packages. Nothing is loaded from another site at run time.

@@ -129,8 +129,8 @@ export default function FeedbackTab({ overview }: { overview: Overview }) {
             rowKey={(row) => row.source_type}
             columns={[
               { header: "Source type", cell: (row) => row.source_type, kind: "code" },
-              { header: "Pushed the right way (alpha)", cell: (row) => row.alpha, kind: "num" },
-              { header: "Pushed the wrong way (beta)", cell: (row) => row.beta, kind: "num" },
+              { header: "Alpha: prior 8 + times it agreed", cell: (row) => row.alpha, kind: "num" },
+              { header: "Beta: prior 2 + times it was contradicted", cell: (row) => row.beta, kind: "num" },
               { header: "Reliability", cell: (row) => row.reliability.toFixed(3), kind: "num" },
             ]}
           />
